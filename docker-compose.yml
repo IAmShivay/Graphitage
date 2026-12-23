@@ -1,0 +1,21 @@
+name: graphitage-frontend
+
+services:
+  # ==========================================
+  # Next.js Frontend Service
+  # ==========================================
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:5000/api}
+    container_name: graphitage-frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    ports:
+      - "${PORT:-3000}:3000"
