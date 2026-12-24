@@ -208,6 +208,9 @@ export const THEME_PALETTES = [
   { id: 'forest', label: 'Deep Green', swatches: { dark: ['#0B1410', '#5FC79A', '#EAF4EE'], light: ['#F0F0E8', '#1E6B4E', '#0E1A15'] } },
   { id: 'ember', label: 'Energy Orange', swatches: { dark: ['#16100C', '#FF8547', '#FAF0E8'], light: ['#F7F1EA', '#C24A12', '#1F1510'] } },
   { id: 'clay', label: 'Clay & Pop', swatches: { dark: ['#151210', '#F08CA8', '#F6EEE8'], light: ['#F4EFE9', '#A8452A', '#1F1815'] } },
+  { id: 'violet', label: 'Violet Pop', swatches: { dark: ['#120C1C', '#B58CFF', '#F3EEFB'], light: ['#F5F0F8', '#5B2BB8', '#1A1225'] } },
+  { id: 'acid', label: 'Acid Lime', swatches: { dark: ['#0E120A', '#C8F36B', '#F1F5E8'], light: ['#F4F5EC', '#4F7A0A', '#161B0E'] } },
+  { id: 'crimson', label: 'Crimson Ink', swatches: { dark: ['#140D0E', '#FF7A7A', '#F8EDEC'], light: ['#F8F0EE', '#B3261E', '#211312'] } },
 ] as const;
 
 export type ThemePaletteId = (typeof THEME_PALETTES)[number]['id'];

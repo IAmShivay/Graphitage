@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Check, Moon, Palette, RotateCcw, Sun, Volume2, VolumeX, X } from "lucide-react";
 import { useTheme } from "@/context/theme-context";
 import { THEME_PALETTES, THEME_STRINGS } from "@/constants/index";
 import { setSoundEnabled, useSoundEnabled } from "@/lib/interface-sound";
@@ -10,7 +10,7 @@ import { setSoundEnabled, useSoundEnabled } from "@/lib/interface-sound";
 const LABEL_CLASS = "mb-2 block text-[10px] font-bold uppercase tracking-[0.18em]";
 
 export function ThemeSwitcher() {
-  const { mode, setMode, palette, setPalette } = useTheme();
+  const { mode, setMode, palette, setPalette, custom, updateCustom, resetCustom } = useTheme();
   const soundOn = useSoundEnabled();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -63,7 +63,7 @@ export function ThemeSwitcher() {
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             style={{ transformOrigin: "100% 0%", backgroundColor: "var(--background)", borderColor: "var(--nav-pill-border)", color: "var(--foreground)" }}
-            className="absolute right-0 top-full z-[60] mt-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl border p-4 shadow-2xl"
+            className="absolute right-0 top-full z-[60] mt-3 max-h-[min(42rem,calc(100svh-5rem))] w-[min(21rem,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border p-4 shadow-2xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <p className="text-sm font-bold">{THEME_STRINGS.MENU_LABEL}</p>
@@ -146,7 +146,75 @@ export function ThemeSwitcher() {
                   </button>
                 );
               })}
+              <button
+                type="button"
+                role="radio"
+                aria-checked={palette === "custom"}
+                onClick={() => setPalette("custom")}
+                className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors"
+                style={
+                  palette === "custom"
+                    ? { borderColor: "var(--brand-accent)", backgroundColor: "var(--card-bg)", color: "var(--foreground)" }
+                    : { borderColor: "var(--card-border)", color: "var(--text-muted)" }
+                }
+              >
+                <span className="flex items-center gap-2.5">
+                  <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full" style={{ background: "var(--brand-gradient)" }}>
+                    <Palette className="h-2.5 w-2.5" style={{ color: "var(--brand-contrast)" }} />
+                  </span>
+                  Custom colors
+                </span>
+                {palette === "custom" && <Check className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--brand-accent)" }} />}
+              </button>
             </div>
+
+            {palette === "custom" && (
+              <div className="mt-3 rounded-xl border p-3" style={{ borderColor: "var(--card-border)" }}>
+                <div className="mb-2 flex items-center justify-between">
+                  <span className={LABEL_CLASS} style={{ color: "var(--text-muted)" }}>Custom studio</span>
+                  <button type="button" onClick={resetCustom} className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider" style={{ color: "var(--text-muted)" }}>
+                    <RotateCcw className="h-3 w-3" /> Reset
+                  </button>
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  {([
+                    ["background", "Background"],
+                    ["foreground", "Text"],
+                    ["accent", "Accent"],
+                    ["accent2", "Gradient end"],
+                    ["ink", "Highlight text"],
+                    ["signal", "Signal"],
+                  ] as const).map(([key, label]) => (
+                    <label key={key} className="flex items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-[11px] font-semibold" style={{ borderColor: "var(--card-border)", color: "var(--text-muted)" }}>
+                      <span>{label}</span>
+                      <input
+                        type="color"
+                        value={custom[key]}
+                        onChange={(event) => updateCustom({ [key]: event.target.value })}
+                        aria-label={label}
+                        className="h-6 w-7 cursor-pointer rounded border-0 bg-transparent p-0"
+                      />
+                    </label>
+                  ))}
+                </div>
+                <label className="mt-3 flex items-center justify-between gap-3 text-[11px] font-semibold" style={{ color: "var(--text-muted)" }}>
+                  <span>Gradient angle</span>
+                  <span className="flex items-center gap-2">
+                    <input
+                      type="range"
+                      min={0}
+                      max={360}
+                      value={custom.angle}
+                      onChange={(event) => updateCustom({ angle: Number(event.target.value) })}
+                      aria-label="Gradient angle"
+                      className="w-24 accent-[var(--brand-accent)]"
+                    />
+                    <span className="w-8 text-right font-mono tabular-nums" style={{ color: "var(--foreground)" }}>{custom.angle}°</span>
+                  </span>
+                </label>
+                <div className="mt-2 h-2 w-full rounded-full" style={{ background: "var(--brand-gradient)" }} />
+              </div>
+            )}
 
             <button
               type="button"

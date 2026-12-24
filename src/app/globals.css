@@ -212,6 +212,138 @@ html.light[data-palette="clay"] {
   --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
 }
 
+
+/* violet — Violet Pop */
+html[data-palette="violet"]:not(.light) {
+  color-scheme: dark;
+  --background: #120C1C;
+  --foreground: #F3EEFB;
+  --text-muted: #B8A9CD;
+  --card-bg: rgba(243, 238, 251, 0.05);
+  --card-border: rgba(243, 238, 251, 0.14);
+  --nav-bg: rgba(18, 12, 28, 0.86);
+  --nav-pill-bg: rgba(243, 238, 251, 0.08);
+  --nav-pill-border: rgba(243, 238, 251, 0.18);
+  --brand-accent: #B58CFF;
+  --brand-accent-2: #F3EEFB;
+  --brand-contrast: #150A2B;
+  --brand-accent-glow: rgba(181, 140, 255, 0.32);
+  --brand-accent-rgb: 181, 140, 255;
+  --accent-ink: #C9ABFF;
+  --signal: #FF9EC4;
+  --logo-filter: brightness(0) invert(0.93);
+  --wireframe-stroke: rgba(243, 238, 251, 0.05);
+  --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
+}
+html.light[data-palette="violet"] {
+  color-scheme: light;
+  --background: #F5F0F8;
+  --foreground: #1A1225;
+  --text-muted: #635572;
+  --card-bg: rgba(26, 18, 37, 0.045);
+  --card-border: rgba(26, 18, 37, 0.14);
+  --nav-bg: rgba(245, 240, 248, 0.9);
+  --nav-pill-bg: rgba(26, 18, 37, 0.06);
+  --nav-pill-border: rgba(26, 18, 37, 0.16);
+  --brand-accent: #5B2BB8;
+  --brand-accent-2: #8A3FC7;
+  --brand-contrast: #FFFFFF;
+  --brand-accent-glow: rgba(91, 43, 184, 0.25);
+  --brand-accent-rgb: 91, 43, 184;
+  --accent-ink: #4E239F;
+  --signal: #A8431F;
+  --logo-filter: brightness(0) opacity(0.85);
+  --wireframe-stroke: rgba(26, 18, 37, 0.06);
+  --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
+}
+
+/* acid — Acid Lime */
+html[data-palette="acid"]:not(.light) {
+  color-scheme: dark;
+  --background: #0E120A;
+  --foreground: #F1F5E8;
+  --text-muted: #B0BAA2;
+  --card-bg: rgba(241, 245, 232, 0.05);
+  --card-border: rgba(241, 245, 232, 0.14);
+  --nav-bg: rgba(14, 18, 10, 0.86);
+  --nav-pill-bg: rgba(241, 245, 232, 0.08);
+  --nav-pill-border: rgba(241, 245, 232, 0.18);
+  --brand-accent: #C8F36B;
+  --brand-accent-2: #F1F5E8;
+  --brand-contrast: #101A04;
+  --brand-accent-glow: rgba(200, 243, 107, 0.32);
+  --brand-accent-rgb: 200, 243, 107;
+  --accent-ink: #D4FA85;
+  --signal: #FF9A5C;
+  --logo-filter: brightness(0) invert(0.93);
+  --wireframe-stroke: rgba(241, 245, 232, 0.05);
+  --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
+}
+html.light[data-palette="acid"] {
+  color-scheme: light;
+  --background: #F4F5EC;
+  --foreground: #161B0E;
+  --text-muted: #5A634F;
+  --card-bg: rgba(22, 27, 14, 0.045);
+  --card-border: rgba(22, 27, 14, 0.14);
+  --nav-bg: rgba(244, 245, 236, 0.9);
+  --nav-pill-bg: rgba(22, 27, 14, 0.06);
+  --nav-pill-border: rgba(22, 27, 14, 0.16);
+  --brand-accent: #4F7A0A;
+  --brand-accent-2: #6A8F12;
+  --brand-contrast: #FFFFFF;
+  --brand-accent-glow: rgba(79, 122, 10, 0.25);
+  --brand-accent-rgb: 79, 122, 10;
+  --accent-ink: #406506;
+  --signal: #A8431F;
+  --logo-filter: brightness(0) opacity(0.85);
+  --wireframe-stroke: rgba(22, 27, 14, 0.06);
+  --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
+}
+
+/* crimson — Crimson Ink */
+html[data-palette="crimson"]:not(.light) {
+  color-scheme: dark;
+  --background: #140D0E;
+  --foreground: #F8EDEC;
+  --text-muted: #C7ADAC;
+  --card-bg: rgba(248, 237, 236, 0.05);
+  --card-border: rgba(248, 237, 236, 0.14);
+  --nav-bg: rgba(20, 13, 14, 0.86);
+  --nav-pill-bg: rgba(248, 237, 236, 0.08);
+  --nav-pill-border: rgba(248, 237, 236, 0.18);
+  --brand-accent: #FF7A7A;
+  --brand-accent-2: #F8EDEC;
+  --brand-contrast: #2A0707;
+  --brand-accent-glow: rgba(255, 122, 122, 0.32);
+  --brand-accent-rgb: 255, 122, 122;
+  --accent-ink: #FF9C9C;
+  --signal: #FFD166;
+  --logo-filter: brightness(0) invert(0.93);
+  --wireframe-stroke: rgba(248, 237, 236, 0.05);
+  --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
+}
+html.light[data-palette="crimson"] {
+  color-scheme: light;
+  --background: #F8F0EE;
+  --foreground: #211312;
+  --text-muted: #6E5A58;
+  --card-bg: rgba(33, 19, 18, 0.045);
+  --card-border: rgba(33, 19, 18, 0.14);
+  --nav-bg: rgba(248, 240, 238, 0.9);
+  --nav-pill-bg: rgba(33, 19, 18, 0.06);
+  --nav-pill-border: rgba(33, 19, 18, 0.16);
+  --brand-accent: #B3261E;
+  --brand-accent-2: #8F1D17;
+  --brand-contrast: #FFFFFF;
+  --brand-accent-glow: rgba(179, 38, 30, 0.25);
+  --brand-accent-rgb: 179, 38, 30;
+  --accent-ink: #9E211A;
+  --signal: #8A5A00;
+  --logo-filter: brightness(0) opacity(0.85);
+  --wireframe-stroke: rgba(33, 19, 18, 0.06);
+  --brand-gradient: linear-gradient(115deg, var(--brand-accent), var(--brand-accent-2));
+}
 input::-ms-reveal,
 input::-ms-clear {
   display: none;
