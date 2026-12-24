@@ -22,7 +22,7 @@ const inter = Inter({
   axes: ['opsz'],
 });
 
-// Handwritten margin notes ("graphite pencil" annotations) — Kalam, from the Indian Type Foundry.
+
 const kalam = Kalam({
   variable: '--font-kalam',
   weight: '400',

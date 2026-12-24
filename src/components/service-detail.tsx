@@ -6,7 +6,7 @@ import { ROUTES, SERVICES_PAGE_STRINGS, SERVICES_STRINGS, type ServicePillar } f
 import { FunnelCta } from "./funnel-cta";
 import { ClipReveal, FadeUp, SectionHeader } from "./reveal";
 
-/** Deliverables grid for one service: cards wipe open in sequence, like the home services bento. */
+
 export function ServiceDeliverables({ pillar }: { pillar: ServicePillar }) {
   const hasOddCount = pillar.items.length % 2 === 1;
 
@@ -64,7 +64,7 @@ export function ServiceDeliverables({ pillar }: { pillar: ServicePillar }) {
   );
 }
 
-/** "Next service" feature link plus the list of every other service. */
+
 export function ServiceNavigator({ current }: { current: ServicePillar }) {
   const pillars = SERVICES_STRINGS.PILLARS;
   const next = pillars[(pillars.findIndex((p) => p.slug === current.slug) + 1) % pillars.length];

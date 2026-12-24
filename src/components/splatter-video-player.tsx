@@ -21,7 +21,7 @@ export function SplatterVideoPlayer({
   const [isMuted, setIsMuted] = useState(true);
   const isInView = useInView(iframeRef);
 
-  // Don't keep decoding video while it's scrolled away; resume on return unless the viewer paused it.
+  
   useEffect(() => {
     if (!isPlaying) return;
     iframeRef.current?.contentWindow?.postMessage(
@@ -56,7 +56,7 @@ export function SplatterVideoPlayer({
     "w-9 h-9 rounded-full flex items-center justify-center bg-black/55 text-white transition-colors hover:bg-white hover:text-black cursor-pointer";
 
   return (
-    // A plain, thin frame: the work should carry the visual weight, not a fake camera HUD.
+    
     <div
       className="relative w-full aspect-video overflow-hidden rounded-2xl border select-none"
       style={{ borderColor: "var(--card-border)", backgroundColor: "var(--card-bg)" }}

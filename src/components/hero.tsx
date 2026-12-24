@@ -1,11 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Image from "next/image";
 import { animate, motion, useInView } from "framer-motion";
 import { ArrowRight, LayoutGrid } from "lucide-react";
 import { HERO_STRINGS, FUNNEL_STRINGS, SECTION_IDS } from "@/constants/index";
-import { scrollToSection } from "@/lib/section-scroll";
 import { FunnelCta } from "./funnel-cta";
 import { Stretch } from "./stretch";
 import { KineticMesh } from "./kinetic-mesh";
@@ -15,19 +13,6 @@ import { HeroVideoCanvas } from "./hero-media";
 import { SectionLink } from "./section-link";
 import { StudioStage } from "./studio-stage";
 import { MarkerUnderline } from "./annotation";
-
-const BRAND_PARTNERS = [
-  { name: "Samsung", logo: "/brands/samsung.webp" },
-  { name: "boAt", logo: "/brands/boat.webp" },
-  { name: "Kreo", logo: "/brands/kreo.webp" },
-  { name: "Arista Vault", logo: "/brands/arista-vault.webp" },
-  { name: "Ant Esports", logo: "/brands/ant-sports.webp" },
-  { name: "EvoFox", logo: "/brands/evofox.webp" },
-  { name: "PowerA", logo: "/brands/powera.webp" },
-  { name: "Epomaker", logo: "/brands/epomaker.webp" },
-  { name: "Cosmic Byte", logo: "/brands/cosmic-byte.webp" },
-  { name: "Zebronics", logo: "/brands/zebronics.webp" },
-];
 
 const METRICS = [
   { value: HERO_STRINGS.METRIC_1_VAL, label: HERO_STRINGS.METRIC_1_LABEL },
@@ -208,65 +193,7 @@ export function Hero() {
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: T.MARQUEE, ease: EASE_OUT_EXPO }}
-        className="relative z-10 w-full mt-8 sm:mt-10"
-      >
-        <p
-          style={{ color: "var(--text-muted)" }}
-          className="container-wide text-center text-[10px] font-bold uppercase tracking-[0.25em] mb-4 sm:mb-5"
-        >
-          {HERO_STRINGS.MARQUEE_TITLE}
-        </p>
-
-        <div className="container-wide">
-          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-            <div className="animate-marquee flex items-center gap-12 sm:gap-16">
-              {BRAND_PARTNERS.map((brand) => (
-                <button
-                  key={brand.name}
-                  type="button"
-                  aria-label={HERO_STRINGS.BRAND_CARD_LABEL(brand.name)}
-                  onClick={() => {
-                    scrollToSection(SECTION_IDS.WORK);
-                    window.dispatchEvent(new CustomEvent("graphitage:spotlight", { detail: brand.name }));
-                  }}
-                  className="flex items-center justify-center rounded-lg px-2 py-1 opacity-70 hover:opacity-100 transition-opacity duration-300"
-                >
-                  <Image
-                    src={brand.logo}
-                    alt={brand.name}
-                    width={120}
-                    height={36}
-                    style={{ filter: "var(--logo-filter)" }}
-                    className="h-6 sm:h-8 w-auto object-contain max-w-[120px] transition-[filter] duration-300"
-                  />
-                </button>
-              ))}
-              {BRAND_PARTNERS.map((brand) => (
-                <span
-                  key={`${brand.name}-dup`}
-                  aria-hidden
-                  className="flex items-center justify-center px-2 py-1 opacity-70"
-                >
-                  <Image
-                    src={brand.logo}
-                    alt=""
-                    width={120}
-                    height={36}
-                    style={{ filter: "var(--logo-filter)" }}
-                    className="h-6 sm:h-8 w-auto object-contain max-w-[120px] transition-[filter] duration-300"
-                  />
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Workbench strip: the products we shoot, knolled — the hand-off from the hero into the services. */}
+      {}
       <div className="container-wide relative z-10 mt-12 hidden md:block">
         <ProductBench className="w-full" />
       </div>

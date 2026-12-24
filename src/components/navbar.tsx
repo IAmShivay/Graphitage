@@ -2,19 +2,18 @@
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
 import { useScrolledPast } from "@/hooks/use-scrolled-past";
-
-const NAV_SCROLL_OFFSET = "24px";
-import { ArrowRight, CornerDownLeft, Radar } from "lucide-react";
+import { ArrowRight, ArrowUpRight, CornerDownLeft, Radar } from "lucide-react";
 import { NAV_STRINGS, ROUTES, SECTION_IDS } from "@/constants/index";
 import { trapDialogFocus } from "@/lib/focus-trap";
 import { setScrollLocked } from "@/lib/section-scroll";
 import { openTrackOverlay } from "@/lib/track-store";
 import { EASE_IN_OUT_QUART, EASE_OUT_EXPO } from "./reveal";
 import { SectionLink } from "./section-link";
-import { Annotation } from "./annotation";
 import { ThemeSwitcher } from "./theme-switcher";
+
+const NAV_SCROLL_OFFSET = "24px";
 
 const fadeUp = (delay: number) => ({
   initial: { opacity: 0, y: 10 },
@@ -22,25 +21,6 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.7, delay, ease: EASE_OUT_EXPO },
 });
 
-/** Hand-drawn pencil line under the nav link for the section you're in. */
-function PencilUnderline({ drawn }: { drawn: boolean }) {
-  return (
-    <svg aria-hidden viewBox="0 0 100 8" preserveAspectRatio="none" fill="none" className="absolute -bottom-1.5 left-0 h-2 w-full">
-      <motion.path
-        d="M2 5 C 18 2.5, 34 6.5, 52 4.2 S 84 2.8, 98 4.6"
-        stroke="var(--brand-accent)"
-        strokeWidth={2}
-        strokeLinecap="round"
-        vectorEffect="non-scaling-stroke"
-        initial={false}
-        animate={{ pathLength: drawn ? 1 : 0, opacity: drawn ? 1 : 0 }}
-        transition={{ duration: drawn ? 0.45 : 0.25, ease: EASE_IN_OUT_QUART }}
-      />
-    </svg>
-  );
-}
-
-/** The home-page section currently in the middle of the viewport (updates only on crossings). */
 function useActiveSection(ids: readonly string[]) {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
@@ -77,7 +57,7 @@ function Logo() {
     <Link href="/" className="flex items-center gap-2.5 group">
       <span
         style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast, #000000)" }}
-        className="relative w-8 h-8 rounded-lg flex items-center justify-center font-display font-black text-sm"
+        className="relative w-8 h-8 rounded-lg flex items-center justify-center font-display font-black text-sm transition-transform duration-300 group-hover:-rotate-6"
       >
         G
       </span>
@@ -88,18 +68,25 @@ function Logo() {
   );
 }
 
-/**
- * A plain full-width header: no box, no translucency. Transparent at the top of the page; once you
- * scroll it gets a solid background and one hairline, and stays put (sticky). Links change colour on hover; a hand-drawn pencil line marks the section
- * you're in. Mobile: "Menu" opens a macro pad of big keys; a real Esc key closes it.
- */
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const activeSection = useActiveSection(SECTION_KEYS);
-
   const scrolled = useScrolledPast(NAV_SCROLL_OFFSET);
+  const { scrollY, scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.4 });
+  const [hidden, setHidden] = useState(false);
+  const lastScroll = useRef(0);
   const menuKeyRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
+
+  useMotionValueEvent(scrollY, "change", (latest) => {
+    if (open) return;
+    const goingDown = latest > lastScroll.current && latest > 160;
+    const goingUp = latest < lastScroll.current;
+    if (goingDown) setHidden(true);
+    else if (goingUp || latest <= 160) setHidden(false);
+    lastScroll.current = latest;
+  });
 
   const closeMenu = useCallback((restoreFocus = true) => {
     setScrollLocked(false);
@@ -113,84 +100,126 @@ export function Navbar() {
     if (!open || !drawerRef.current) return;
     setScrollLocked(true);
     const untrap = trapDialogFocus(drawerRef.current, () => closeMenu(true));
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") closeMenu(true);
+    };
+    window.addEventListener("keydown", onKey);
     return () => {
       setScrollLocked(false);
       untrap();
+      window.removeEventListener("keydown", onKey);
     };
   }, [open, closeMenu]);
 
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-300"
+        className="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300"
         style={{
           backgroundColor: scrolled ? "var(--nav-bg)" : "transparent",
-          borderColor: scrolled ? "var(--card-border)" : "transparent",
-          backdropFilter: scrolled ? "blur(14px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(14px)" : "none",
+          backdropFilter: scrolled ? "blur(12px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
+          borderBottom: `1px solid ${scrolled ? "var(--card-border)" : "transparent"}`,
         }}
         initial={{ y: -64, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+        animate={{ y: hidden ? "-110%" : 0, opacity: 1 }}
+        transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
       >
-        <nav className="container-wide flex items-center justify-between gap-4 py-4">
-          <motion.div {...fadeUp(0.08)}>
+        <nav className="container-wide flex items-center justify-between gap-4 py-3.5">
+          <motion.div {...fadeUp(0.05)} className="flex items-center gap-4">
             <Logo />
+            <span className="hidden items-center gap-2 sm:flex">
+              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "var(--signal)" }} />
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--text-muted)" }}>
+                Available for launches
+              </span>
+            </span>
           </motion.div>
 
-          <motion.div {...fadeUp(0.14)} className="hidden md:flex items-center md:gap-5 lg:gap-7">
-            {NAV_STRINGS.NAV_LINKS.map((link) => {
+          <motion.nav
+            aria-label="Primary"
+            {...fadeUp(0.1)}
+            className="hidden items-center md:flex"
+          >
+            {NAV_STRINGS.NAV_LINKS.map((link, i) => {
               const current = activeSection === link.section;
               return (
                 <SectionLink
                   key={link.label}
                   section={link.section}
                   aria-current={current ? "location" : undefined}
-                  className="relative py-1 text-sm lg:text-[15px] font-medium transition-colors duration-200 hover:text-[var(--foreground)]"
-                  style={current ? { color: "var(--foreground)" } : { color: "var(--text-muted)" }}
+                  className="group relative flex items-center gap-3 px-4 py-2 lg:px-6"
+                  style={{ color: current ? "var(--foreground)" : "var(--text-muted)" }}
                 >
-                  {link.label}
-                  <PencilUnderline drawn={current} />
+                  {i > 0 && (
+                    <span aria-hidden className="absolute left-0 top-1/2 h-3 w-px -translate-y-1/2" style={{ backgroundColor: "var(--card-border)" }} />
+                  )}
+                  <span className="relative block overflow-hidden text-[13px] font-semibold tracking-wide leading-5">
+                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                      {link.label}
+                    </span>
+                    <span aria-hidden className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full" style={{ color: "var(--brand-accent)" }}>
+                      {link.label}
+                    </span>
+                  </span>
+                  {current && (
+                    <motion.span
+                      layoutId="desktop-nav-line"
+                      aria-hidden
+                      className="absolute inset-x-4 -bottom-0.5 h-[2px] rounded-full lg:inset-x-6"
+                      style={{ background: "var(--brand-gradient)" }}
+                      transition={{ type: "spring", stiffness: 520, damping: 38 }}
+                    />
+                  )}
                 </SectionLink>
               );
             })}
-          </motion.div>
+          </motion.nav>
 
-          <motion.div {...fadeUp(0.2)} className="flex items-center gap-2 sm:gap-2.5">
+          <motion.div {...fadeUp(0.16)} className="flex items-center gap-2 sm:gap-2.5">
             <Link
               href={ROUTES.TRACK}
               onClick={openTrackInPlace}
               aria-label={NAV_STRINGS.TRACK_PROJECT}
               title={NAV_STRINGS.TRACK_PROJECT}
-              className="hidden h-10 items-center gap-2 rounded-full border px-3 lg:px-3.5 text-sm font-semibold transition-all hover:brightness-110 md:inline-flex"
-              style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" }}
+              className="hidden h-10 w-10 items-center justify-center rounded-full border transition-all hover:-translate-y-0.5 hover:border-[var(--brand-accent)] md:inline-flex"
+              style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--accent-ink)" }}
             >
-              <Radar className="h-4 w-4 shrink-0" style={{ color: "var(--accent-ink)" }} />
-              <span className="hidden lg:inline">{NAV_STRINGS.TRACK_PROJECT}</span>
+              <Radar className="h-4 w-4" />
             </Link>
             <ThemeSwitcher />
             <SectionLink
               section={SECTION_IDS.CONTACT}
               style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
-              className="group hidden sm:inline-flex items-center gap-2 rounded-full px-4 lg:px-5 py-2.5 text-sm font-semibold whitespace-nowrap"
+              className="group hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold whitespace-nowrap transition-all hover:brightness-110 md:inline-flex"
             >
               <span>{NAV_STRINGS.LETS_TALK}</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             </SectionLink>
-
             <button
               ref={menuKeyRef}
               type="button"
               onClick={() => setOpen(true)}
               aria-label={NAV_STRINGS.MENU_LABEL}
               aria-expanded={open}
-              className="inline-flex h-10 items-center rounded-full border px-4 text-sm font-semibold md:hidden"
+              aria-haspopup="dialog"
+              className="group inline-flex h-11 items-center gap-2.5 rounded-full border px-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors hover:border-[var(--brand-accent)] md:hidden"
               style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" }}
             >
+              <span className="flex h-3.5 w-4 flex-col justify-between" aria-hidden>
+                <span className="block h-[1.5px] w-full rounded-full transition-transform duration-300 group-hover:translate-x-0.5" style={{ backgroundColor: "var(--foreground)" }} />
+                <span className="block h-[1.5px] w-3/4 rounded-full transition-all duration-300 group-hover:w-full" style={{ backgroundColor: "var(--accent-ink)" }} />
+                <span className="block h-[1.5px] w-full rounded-full transition-transform duration-300 group-hover:-translate-x-0.5" style={{ backgroundColor: "var(--foreground)" }} />
+              </span>
               {NAV_STRINGS.MENU_KEY}
             </button>
           </motion.div>
         </nav>
+        <motion.span
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-[2px] origin-left"
+          style={{ background: "var(--brand-gradient)", scaleX: progress }}
+        />
       </motion.header>
 
       <AnimatePresence>
@@ -200,85 +229,135 @@ export function Navbar() {
             role="dialog"
             aria-modal="true"
             aria-label={NAV_STRINGS.MENU_LABEL}
-            className="fixed inset-0 z-[60] flex flex-col md:hidden"
+            className="fixed inset-0 z-[60] flex flex-col overflow-y-auto md:hidden"
             style={{ backgroundColor: "var(--background)" }}
             initial={{ clipPath: "inset(0% 0% 100% 0%)" }}
             animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
             exit={{ clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.55, ease: EASE_IN_OUT_QUART }}
+            transition={{ duration: 0.6, ease: EASE_IN_OUT_QUART }}
           >
-            <div className="grain absolute inset-0" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-70" style={{ background: "radial-gradient(55% 50% at 85% 10%, var(--brand-accent-glow), transparent 70%)" }} />
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40" style={{ background: "radial-gradient(45% 45% at 5% 95%, var(--brand-accent-glow), transparent 75%)" }} />
 
-            <div className="container-wide relative flex items-center justify-between pt-5">
+            <div className="container-wide relative flex items-center justify-between py-5">
+              <Logo />
               <button
                 type="button"
                 onClick={() => closeMenu(true)}
                 aria-label={NAV_STRINGS.CLOSE_LABEL}
-                className="keycap flex h-12 min-w-[4.5rem] items-start justify-start px-3 pt-2 text-xs font-semibold"
-                style={{ color: "var(--foreground)" }}
+                className="group flex h-10 items-center gap-2 rounded-full border px-3.5 text-[11px] font-bold uppercase tracking-[0.18em] transition-colors hover:border-[var(--brand-accent)]"
+                style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" }}
               >
                 {NAV_STRINGS.ESC_KEY}
+                <span className="relative block h-3.5 w-3.5" aria-hidden>
+                  <span className="absolute left-0 top-1/2 block h-[1.5px] w-3.5 -translate-y-1/2 rotate-45 rounded-full transition-transform duration-300 group-hover:rotate-90" style={{ backgroundColor: "var(--foreground)" }} />
+                  <span className="absolute left-0 top-1/2 block h-[1.5px] w-3.5 -translate-y-1/2 -rotate-45 rounded-full transition-transform duration-300 group-hover:-rotate-90" style={{ backgroundColor: "var(--foreground)" }} />
+                </span>
               </button>
-              <Logo />
             </div>
 
-            <div className="container-wide relative grid flex-1 grid-cols-2 content-center gap-3">
-              {NAV_STRINGS.NAV_LINKS.map((link, i) => (
-                <motion.div
-                  key={link.label}
-                  className={i === 0 ? "col-span-2" : undefined}
-                  initial={{ y: -36, opacity: 0 }}
-                  animate={{ y: 0, opacity: 1 }}
-                  transition={{ type: "spring", stiffness: 520, damping: 22, delay: 0.25 + i * 0.07 }}
-                >
-                  <SectionLink
-                    section={link.section}
-                    onClick={() => closeMenu(false)}
-                    className="keycap flex h-24 items-end p-4 font-display text-2xl font-bold tracking-[-0.02em]"
-                    style={{ color: "var(--foreground)" }}
+            <div className="container-wide relative grid flex-1 items-center gap-10 py-6 pb-10 lg:grid-cols-[0.72fr_1.28fr] lg:gap-16">
+              <motion.div
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.18 }}
+                className="hidden flex-col justify-between gap-10 self-stretch lg:flex"
+              >
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.26em]" style={{ color: "var(--accent-ink)" }}>
+                    Graphitage · Film &amp; CGI Studio
+                  </p>
+                  <p className="mt-4 max-w-xs font-hand text-2xl leading-snug" style={{ color: "var(--foreground)" }}>
+                    {NAV_STRINGS.MENU_NOTE === "press any key" ? "Durgapur, India. Building launch films for hardware and consumer brands." : NAV_STRINGS.MENU_NOTE}
+                  </p>
+                </div>
+                <div className="flex flex-col gap-2.5">
+                  <Link
+                    href={ROUTES.TRACK}
+                    onClick={(event) => {
+                      closeMenu(false);
+                      openTrackInPlace(event);
+                    }}
+                    className="flex h-12 items-center justify-between rounded-full border px-5 text-xs font-bold uppercase tracking-[0.14em] transition-colors hover:border-[var(--brand-accent)]"
+                    style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" }}
                   >
-                    {link.label}
+                    <span>{NAV_STRINGS.TRACK_PROJECT}</span>
+                    <Radar className="h-4 w-4" style={{ color: "var(--accent-ink)" }} />
+                  </Link>
+                  <SectionLink
+                    section={SECTION_IDS.CONTACT}
+                    onClick={() => closeMenu(false)}
+                    className="flex h-12 items-center justify-between rounded-full px-5 text-xs font-bold uppercase tracking-[0.14em]"
+                    style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                  >
+                    <span>{NAV_STRINGS.LETS_TALK}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </SectionLink>
+                </div>
+              </motion.div>
+
+              <nav aria-label={NAV_STRINGS.MENU_LABEL} className="flex flex-col">
+                {NAV_STRINGS.NAV_LINKS.map((link, i) => {
+                  const current = activeSection === link.section;
+                  return (
+                    <motion.div
+                      key={link.label}
+                      initial={{ y: 60, opacity: 0 }}
+                      animate={{ y: 0, opacity: 1 }}
+                      exit={{ y: 24, opacity: 0 }}
+                      transition={{ type: "spring", stiffness: 380, damping: 32, delay: 0.14 + i * 0.07 }}
+                    >
+                      <SectionLink
+                        section={link.section}
+                        onClick={() => closeMenu(false)}
+                        aria-current={current ? "location" : undefined}
+                        className="group flex items-center justify-between border-b py-3.5 sm:py-4"
+                        style={{ borderColor: "var(--card-border)", color: current ? "var(--accent-ink)" : "var(--foreground)" }}
+                      >
+                        <span className="flex items-baseline gap-4 sm:gap-6">
+                          <span className="font-mono text-[10px] font-bold tracking-[0.16em]" style={{ color: "var(--accent-ink)" }}>
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="font-display text-[clamp(2rem,8vw,5.4rem)] font-black leading-[0.95] tracking-tight transition-transform duration-300 group-hover:translate-x-2">
+                            {link.label}
+                          </span>
+                        </span>
+                        <ArrowUpRight className="h-6 w-6 opacity-40 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:opacity-100 sm:h-8 sm:w-8" style={{ color: "var(--accent-ink)" }} />
+                      </SectionLink>
+                    </motion.div>
+                  );
+                })}
+
+                <motion.div
+                  className="mt-6 flex flex-col gap-2.5 lg:hidden"
+                  initial={{ y: 36, opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  transition={{ type: "spring", stiffness: 420, damping: 30, delay: 0.15 + NAV_STRINGS.NAV_LINKS.length * 0.07 }}
+                >
+                  <Link
+                    href={ROUTES.TRACK}
+                    onClick={(event) => {
+                      closeMenu(false);
+                      openTrackInPlace(event);
+                    }}
+                    className="flex h-11 items-center justify-between rounded-full border px-5 text-xs font-bold uppercase tracking-[0.14em]"
+                    style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" }}
+                  >
+                    <span>{NAV_STRINGS.TRACK_PROJECT}</span>
+                    <Radar className="h-4 w-4" style={{ color: "var(--accent-ink)" }} />
+                  </Link>
+                  <SectionLink
+                    section={SECTION_IDS.CONTACT}
+                    onClick={() => closeMenu(false)}
+                    className="flex h-12 items-center justify-between rounded-full px-5 text-sm font-bold uppercase tracking-[0.14em]"
+                    style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                  >
+                    <span>{NAV_STRINGS.LETS_TALK}</span>
+                    <CornerDownLeft className="h-4 w-4" />
                   </SectionLink>
                 </motion.div>
-              ))}
-
-              <motion.div
-                className="col-span-2"
-                initial={{ y: -36, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ type: "spring", stiffness: 520, damping: 22, delay: 0.25 + NAV_STRINGS.NAV_LINKS.length * 0.07 }}
-              >
-                <Link
-                  href={ROUTES.TRACK}
-                  onClick={(event) => {
-                    closeMenu(false);
-                    openTrackInPlace(event);
-                  }}
-                  className="keycap mb-3 flex h-14 items-center justify-between px-5 text-sm font-bold uppercase tracking-wider"
-                  style={{ color: "var(--foreground)" }}
-                >
-                  <span>{NAV_STRINGS.TRACK_PROJECT}</span>
-                  <Radar className="h-5 w-5" style={{ color: "var(--accent-ink)" }} />
-                </Link>
-                <SectionLink
-                  section={SECTION_IDS.CONTACT}
-                  onClick={() => closeMenu(false)}
-                  className="keycap keycap-accent flex h-20 items-center justify-between px-5 text-sm font-bold uppercase tracking-wider"
-                >
-                  <span>{NAV_STRINGS.LETS_TALK}</span>
-                  <CornerDownLeft className="h-5 w-5" />
-                </SectionLink>
-              </motion.div>
+              </nav>
             </div>
-
-            <Annotation
-              text={NAV_STRINGS.MENU_NOTE}
-              arrow="up-left"
-              delay={0.9}
-              tilt={-4}
-              play="mount"
-              className="relative mx-auto mb-10 flex"
-            />
           </motion.div>
         )}
       </AnimatePresence>

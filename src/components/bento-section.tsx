@@ -72,7 +72,6 @@ function SoundSwitch() {
   );
 }
 
-/** Both markets side by side, the visitor's own one first. */
 function PriceRanges({ region }: { region: VisitorRegion }) {
   const ranges =
     region === VISITOR_REGIONS.NATIONAL

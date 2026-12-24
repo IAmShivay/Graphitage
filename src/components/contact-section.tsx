@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Check, Copy, Mail } from "lucide-react";
@@ -96,9 +96,48 @@ export function ContactSection() {
 }
 
 export function SiteFooter() {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const wordmarkRef = useRef<HTMLDivElement | null>(null);
+
   return (
-    <footer className="stack-lg">
-      <div className="container-wide grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 border-t pt-12 pb-10" style={{ borderColor: "var(--card-border)" }}>
+    <footer
+      ref={footerRef}
+      onPointerMove={(event) => {
+        const el = footerRef.current;
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        el.style.setProperty("--fx", `${event.clientX - rect.left}px`);
+        el.style.setProperty("--fy", `${event.clientY - rect.top}px`);
+        const word = wordmarkRef.current;
+        if (word) {
+          const wr = word.getBoundingClientRect();
+          word.style.setProperty("--wx", `${event.clientX - wr.left}px`);
+          word.style.setProperty("--wy", `${event.clientY - wr.top}px`);
+        }
+      }}
+      className="stack-lg relative isolate overflow-hidden"
+    >
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div
+          className="absolute inset-0"
+          style={{ background: "linear-gradient(to bottom, transparent 0%, color-mix(in srgb, var(--brand-accent) 9%, transparent) 100%)" }}
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-px"
+          style={{ background: "linear-gradient(90deg, transparent, var(--brand-accent), var(--signal), transparent)" }}
+        />
+        <div
+          className="absolute inset-0 hidden sm:block"
+          style={{
+            backgroundImage: "radial-gradient(var(--card-border) 1.2px, transparent 1.2px)",
+            backgroundSize: "20px 20px",
+            maskImage: "radial-gradient(340px circle at var(--fx, 50%) var(--fy, 50%), black 0%, transparent 72%)",
+            WebkitMaskImage: "radial-gradient(340px circle at var(--fx, 50%) var(--fy, 50%), black 0%, transparent 72%)",
+          }}
+        />
+        <div className="absolute inset-0 sm:hidden" style={{ background: "linear-gradient(to top, color-mix(in srgb, var(--brand-accent) 12%, transparent), transparent 70%)" }} />
+      </div>
+      <div className="container-wide relative grid grid-cols-2 lg:grid-cols-12 gap-x-6 gap-y-10 border-t pt-12 pb-10" style={{ borderColor: "var(--card-border)" }}>
         <div className="col-span-2 lg:col-span-5">
           <div className="flex items-center gap-2.5">
             <span
@@ -158,17 +197,32 @@ export function SiteFooter() {
         </FooterColumn>
       </div>
 
-      {/* Full-bleed outlined wordmark. */}
+      {}
       <motion.div
+        ref={wordmarkRef}
         aria-hidden
         initial={{ y: "40%", opacity: 0 }}
         whileInView={{ y: "0%", opacity: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 1.4, ease: EASE_OUT_EXPO }}
-        className="container-wide select-none overflow-hidden text-center font-display font-black uppercase leading-[0.8] tracking-[-0.05em] text-[min(14.5vw,13rem)] text-transparent"
+        className="container-wide relative select-none overflow-hidden text-center font-display font-black uppercase leading-[0.8] tracking-[-0.05em] text-[min(14.5vw,13rem)] text-transparent"
         style={{ WebkitTextStroke: "1px var(--card-border)" }}
       >
         {NAV_STRINGS.BRAND_NAME}
+        <span
+          className="pointer-events-none absolute inset-0 hidden sm:block"
+          style={{
+            background: "var(--brand-gradient)",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+            color: "transparent",
+            WebkitTextStroke: "0px transparent",
+            maskImage: "radial-gradient(260px circle at var(--wx, 50%) var(--wy, 50%), black 0%, transparent 72%)",
+            WebkitMaskImage: "radial-gradient(260px circle at var(--wx, 50%) var(--wy, 50%), black 0%, transparent 72%)",
+          }}
+        >
+          {NAV_STRINGS.BRAND_NAME}
+        </span>
       </motion.div>
 
       <div className="container-wide flex flex-col sm:flex-row items-center justify-between gap-4 border-t py-6 text-xs" style={{ borderColor: "var(--card-border)", color: "var(--text-muted)" }}>

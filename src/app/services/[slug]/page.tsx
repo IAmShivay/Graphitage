@@ -16,7 +16,7 @@ function findPillar(slug: string) {
   return SERVICES_STRINGS.PILLARS.find((p) => p.slug === slug);
 }
 
-// Every service page is prerendered at build time; unknown slugs 404 via notFound().
+
 export async function generateStaticParams() {
   return SERVICES_STRINGS.PILLARS.map((p) => ({ slug: p.slug }));
 }
@@ -28,8 +28,8 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
   return buildMetadata({ title: pillar.seoTitle, description: pillar.seoDescription, path: ROUTES.service(pillar.slug) });
 }
 
-// The shell (navbar, smooth scroll) is URL-independent; only the content reads `params`, inside
-// Suspense, so the App Shell stays shared and navigations stay instant.
+
+
 export default function ServicePage({ params }: PageProps<"/services/[slug]">) {
   return (
     <SiteShell>
@@ -45,7 +45,7 @@ async function ServiceContent({ params }: { params: ServiceParams }) {
   const pillar = findPillar(slug);
   if (!pillar) notFound();
 
-  // Split the title over two lines at the "&" (or before the last word) for the display headline.
+  
   const words = pillar.title.split(" ");
   const cut = pillar.title.includes("&") ? words.indexOf("&") : words.length - 1;
   const lines = [words.slice(0, cut).join(" "), words.slice(cut).join(" ")];

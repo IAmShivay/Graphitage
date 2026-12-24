@@ -5,14 +5,14 @@ import { motion } from "framer-motion";
 import { BENCH_STRINGS } from "@/constants/index";
 import { EASE_IN_OUT_QUART, EASE_OUT_EXPO } from "./reveal";
 
-// Each product is drawn in its own space: origin at bottom-centre, resting on the bench line (y = 0).
+
 const rect = (x: number, y: number, w: number, h: number, r = 0) =>
   r
     ? `M${x + r} ${y} H${x + w - r} Q${x + w} ${y} ${x + w} ${y + r} V${y + h - r} Q${x + w} ${y + h} ${x + w - r} ${y + h} H${x + r} Q${x} ${y + h} ${x} ${y + h - r} V${y + r} Q${x} ${y} ${x + r} ${y} Z`
     : `M${x} ${y} h${w} v${h} h${-w} Z`;
 const circle = (cx: number, cy: number, r: number) => `M${cx - r} ${cy} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
 
-/** Top-down mechanical keyboard: case, three rows of keys, and a bottom row with the spacebar. */
+
 function keyboardPaths() {
   const keys: string[] = [];
   for (let row = 0; row < 3; row++) {
@@ -26,7 +26,7 @@ interface Product {
   key: keyof typeof BENCH_STRINGS.LABELS;
   x: number;
   paths: string[];
-  /** Index into `paths` drawn in the accent colour. */
+  
   accent?: number;
 }
 
@@ -85,17 +85,13 @@ const BASE_Y = 172;
 const CLUSTER_X = 600;
 const VIEWPORT = { once: true, margin: "0px 0px -15% 0px" } as const;
 
-/**
- * Workbench strip: the kinds of products Graphitage shoots — keyboard, mouse, controller, audio,
- * phone, smart luggage — laid out ("knolled") on a ruled bench line, each captioned with its category
- * (the brands themselves appear in the logo marquee just above). On scroll-in they slide apart from a cluster and sketch themselves stroke by stroke.
- */
+
 export const ProductBench = memo(function ProductBench({ className = "" }: { className?: string }) {
   const ink = { stroke: "var(--foreground)", strokeWidth: 1, vectorEffect: "non-scaling-stroke" as const, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
 
   return (
     <svg viewBox="0 0 1200 250" fill="none" role="img" aria-label={BENCH_STRINGS.ARIA_LABEL} className={`select-none ${className}`}>
-      {/* Bench line with ruler ticks */}
+      {}
       <motion.path
         d={`M20 ${BASE_Y + 14} H1180`}
         {...ink}

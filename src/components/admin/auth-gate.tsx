@@ -10,7 +10,6 @@ import { useLazyGetMeQuery, useRefreshSessionMutation } from "@/redux/services/a
 import { PasswordSetup } from "./password-setup";
 import { Spinner } from "./ui";
 
-
 export function useSessionRestore() {
   const dispatch = useAppDispatch();
   const { status, token } = useAppSelector((state) => state.auth);

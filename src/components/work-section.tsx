@@ -123,13 +123,9 @@ function WorkSpotlightModal({ client, onClose }: { client: WorkClient | null; on
             <div className="no-scrollbar flex-1 space-y-6 overflow-y-auto px-6 py-6">
               <div>
                 <p className="text-lg font-medium leading-relaxed sm:text-xl">{client.work}</p>
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                   {client.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border px-3 py-1 text-xs font-semibold"
-                      style={{ borderColor: "var(--card-border)", backgroundColor: "var(--card-bg)" }}
-                    >
+                    <span key={tag} className="text-xs font-semibold uppercase tracking-[0.14em]" style={{ color: "var(--accent-ink)" }}>
                       {tag}
                     </span>
                   ))}
@@ -234,7 +230,7 @@ export function WorkSection() {
         <div
           role="group"
           aria-label={WORK_STRINGS.FILTER_LABEL}
-          className="stack-lg no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+          className="stack-lg no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:gap-7 sm:overflow-visible sm:px-0"
         >
           {WORK_STRINGS.FILTER_OPTIONS.map((option) => {
             const active = filter === option.key;
@@ -247,11 +243,16 @@ export function WorkSection() {
                   playClick();
                   setFilter(option.key);
                 }}
-                className={`keycap inline-flex shrink-0 items-center gap-2 px-4 py-2 text-xs font-bold uppercase tracking-wider ${active ? "keycap-accent" : ""}`}
-                style={active ? undefined : { color: "var(--foreground)" }}
+                className="group relative inline-flex shrink-0 items-center gap-1.5 px-1 py-2 text-xs font-bold uppercase tracking-wider transition-colors"
+                style={{ color: active ? "var(--foreground)" : "var(--text-muted)" }}
               >
                 <span>{option.label}</span>
-                <span className="font-mono text-[10px] opacity-75">{countFor(option.key)}</span>
+                <span className="font-mono text-[10px]" style={{ color: active ? "var(--accent-ink)" : "inherit" }}>{countFor(option.key)}</span>
+                <span
+                  aria-hidden
+                  className={`absolute inset-x-1 -bottom-0.5 h-[2px] origin-left rounded-full transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
+                  style={{ backgroundColor: "var(--brand-accent)" }}
+                />
               </button>
             );
           })}
@@ -273,6 +274,8 @@ export function WorkSection() {
                     key={client.name}
                     layout
                     custom={i}
+                    initial={false}
+                    animate="shown"
                     variants={cardVariants}
                     className={isFeatured ? "sm:col-span-2" : undefined}
                   >
@@ -323,13 +326,9 @@ export function WorkSection() {
                         <p className={`leading-relaxed ${isFeatured ? "max-w-md text-base sm:text-lg" : "text-sm"}`} style={{ color: "var(--text-muted)" }}>
                           {client.work}
                         </p>
-                        <div className="mt-4 flex flex-wrap gap-2">
+                        <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1">
                           {client.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              style={{ borderColor: "var(--card-border)", color: "var(--foreground)" }}
-                              className="rounded-full border px-3 py-1 text-[11px] font-medium"
-                            >
+                            <span key={tag} className="text-[11px] font-semibold uppercase tracking-[0.14em]" style={{ color: "var(--accent-ink)" }}>
                               {tag}
                             </span>
                           ))}

@@ -5,10 +5,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { HERO_MEDIA } from "@/constants/index";
 import { EASE_OUT_EXPO } from "./reveal";
 
-/**
- * Curved hero canvas. The rounded frame is always there; the looping video fades in over it only once
- * it can actually play, so a missing or loading file just leaves a clean empty canvas.
- */
 export function HeroVideoCanvas({ className = "" }: { className?: string }) {
   const [status, setStatus] = useState<"loading" | "playing" | "failed">("loading");
   const reduceMotion = useReducedMotion();
@@ -46,7 +42,7 @@ export function HeroVideoCanvas({ className = "" }: { className?: string }) {
             animate={{ scale: 1 }}
             transition={{ duration: 2.4, ease: EASE_OUT_EXPO }}
           />
-          {/* Scrim keeps headline contrast in both themes. */}
+          {}
           <div
             className="absolute inset-0"
             style={{

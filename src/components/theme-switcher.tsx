@@ -2,15 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
+import { Check, Moon, Sun, Volume2, VolumeX, X } from "lucide-react";
 import { useTheme } from "@/context/theme-context";
-import { THEME_STRINGS } from "@/constants/index";
+import { THEME_PALETTES, THEME_STRINGS } from "@/constants/index";
 import { setSoundEnabled, useSoundEnabled } from "@/lib/interface-sound";
 
 const LABEL_CLASS = "mb-2 block text-[10px] font-bold uppercase tracking-[0.18em]";
 
 export function ThemeSwitcher() {
-  const { mode, setMode } = useTheme();
+  const { mode, setMode, palette, setPalette } = useTheme();
   const soundOn = useSoundEnabled();
   const [open, setOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
@@ -63,7 +63,7 @@ export function ThemeSwitcher() {
             exit={{ opacity: 0, y: -8, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
             style={{ transformOrigin: "100% 0%", backgroundColor: "var(--background)", borderColor: "var(--nav-pill-border)", color: "var(--foreground)" }}
-            className="absolute right-0 top-full z-[60] mt-3 w-[min(18rem,calc(100vw-1.5rem))] rounded-2xl border p-4 shadow-2xl"
+            className="absolute right-0 top-full z-[60] mt-3 w-[min(20rem,calc(100vw-1.5rem))] rounded-2xl border p-4 shadow-2xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <p className="text-sm font-bold">{THEME_STRINGS.MENU_LABEL}</p>
@@ -99,6 +99,50 @@ export function ThemeSwitcher() {
                   >
                     <Icon className="h-3.5 w-3.5" />
                     {option === "dark" ? THEME_STRINGS.MODE_DARK : THEME_STRINGS.MODE_LIGHT}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mb-2 mt-4 flex items-baseline justify-between gap-2">
+              <span className={LABEL_CLASS} style={{ color: "var(--text-muted)" }}>
+                {THEME_STRINGS.PALETTE_LABEL}
+              </span>
+              <span className="font-hand text-sm" style={{ color: "var(--text-muted)" }}>
+                {THEME_STRINGS.PALETTE_HINT}
+              </span>
+            </div>
+            <div role="radiogroup" aria-label={THEME_STRINGS.PALETTE_LABEL} className="grid grid-cols-1 gap-1.5">
+              {THEME_PALETTES.map((option) => {
+                const active = palette === option.id;
+                const dots = option.swatches[mode];
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => setPalette(option.id)}
+                    className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition-colors"
+                    style={
+                      active
+                        ? { borderColor: "var(--brand-accent)", backgroundColor: "var(--card-bg)", color: "var(--foreground)" }
+                        : { borderColor: "var(--card-border)", color: "var(--text-muted)" }
+                    }
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="flex -space-x-1" aria-hidden="true">
+                        {dots.map((color, index) => (
+                          <span
+                            key={index}
+                            className="h-3.5 w-3.5 rounded-full ring-1"
+                            style={{ backgroundColor: color, ["--tw-ring-color" as string]: "var(--card-border)" }}
+                          />
+                        ))}
+                      </span>
+                      {option.label}
+                    </span>
+                    {active && <Check className="h-3.5 w-3.5 shrink-0" style={{ color: "var(--brand-accent)" }} />}
                   </button>
                 );
               })}

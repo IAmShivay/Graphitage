@@ -18,7 +18,7 @@ interface PageHeaderProps {
   intro: string;
 }
 
-/** Inner-page hero: same stage-grow + letter-by-letter headline language as the home hero, sized for content pages. */
+
 export function PageHeader({ crumbs, eyebrow, lines, intro }: PageHeaderProps) {
   return (
     <section className="relative overflow-hidden pt-[clamp(8rem,18vh,11rem)] pb-[clamp(3.5rem,8vw,6rem)]">

@@ -4,7 +4,7 @@ import { useId } from "react";
 import { motion } from "framer-motion";
 import { EASE_IN_OUT_QUART } from "./reveal";
 
-// Hand-drawn arrows (deliberately uneven curves), drawn toward the bottom-right. "down" points straight down.
+
 const ARROWS = {
   "down-right": {
     viewBox: "0 0 120 80",
@@ -25,16 +25,13 @@ interface AnnotationProps {
   arrow: ArrowKind;
   className?: string;
   delay?: number;
-  /** Slight hand-placed tilt, in degrees. */
+  
   tilt?: number;
-  /** "inView" (default) plays when scrolled into view; "mount" plays immediately (e.g. inside overlays). */
+  
   play?: "inView" | "mount";
 }
 
-/**
- * A margin note in "graphite pencil": handwritten text plus an uneven, hand-drawn arrow that sketches
- * itself in when scrolled into view — like a designer annotating a proof.
- */
+
 export function Annotation({ text, arrow, className = "", delay = 0, tilt = -3, play = "inView" }: AnnotationProps) {
   const mirrored = arrow === "down-left";
   const pointsUp = arrow === "up-left";
@@ -85,7 +82,7 @@ export function Annotation({ text, arrow, className = "", delay = 0, tilt = -3, 
   );
 }
 
-/** Uneven marker underline that sweeps in under a word. Size it with width/height classes in em. */
+
 export function MarkerUnderline({ className = "", delay = 0 }: { className?: string; delay?: number }) {
   const gradientId = `marker-${useId().replace(/:/g, "")}`;
   return (
@@ -122,11 +119,7 @@ export function MarkerUnderline({ className = "", delay = 0 }: { className?: str
 const KRAFT_PAPER = "#ece5d6";
 const KRAFT_INK = "#2d2a24";
 
-/**
- * A paper hang-tag pinned to the top edge of a section: pin, string, hand-tied knot, and a kraft tag
- * with a punched hole carrying a handwritten note. It drops in and settles like a pendulum around
- * the pin, then sways gently. Position the wrapper so its top sits on the section's top edge.
- */
+
 export function HangTag({ text, className = "", stringLength = "var(--section-y)" }: { text: string; className?: string; stringLength?: string }) {
   return (
     <motion.div
@@ -139,13 +132,13 @@ export function HangTag({ text, className = "", stringLength = "var(--section-y)
       transition={{ type: "spring", stiffness: 60, damping: 6, mass: 1.2 }}
       whileHover={{ rotate: [0, -6, 4, -2, 0], transition: { duration: 1.4, ease: "easeOut" } }}
     >
-      {/* Idle sway, around the same pin. */}
+      {}
       <div className="loop-sway flex flex-col items-center">
-        {/* Pin */}
+        {}
         <span className="h-2.5 w-2.5 rounded-full border-2" style={{ borderColor: "var(--text-muted)", backgroundColor: "var(--background)" }} />
-        {/* String */}
+        {}
         <span className="w-px" style={{ height: stringLength, backgroundColor: "var(--text-muted)", opacity: 0.7 }} />
-        {/* Hand-tied knot with loose tails */}
+        {}
         <svg viewBox="0 0 40 26" fill="none" className="-mt-px h-[26px] w-10" style={{ color: "var(--text-muted)" }}>
           <path d="M20 0 V9" stroke="currentColor" strokeWidth="1" />
           <path d="M20 9 C 11 3, 7 12, 15 13 C 19 13.5, 20 11, 20 9 C 20 11, 22 13.5, 26 13 C 33 12, 29 3, 20 9 Z" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
@@ -153,7 +146,7 @@ export function HangTag({ text, className = "", stringLength = "var(--section-y)
           <path d="M22 12 C 24 16, 27 19, 30 21" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
           <path d="M20 13 V26" stroke="currentColor" strokeWidth="1" />
         </svg>
-        {/* Tag — drop-shadow on a wrapper follows the clipped tag shape (box-shadow would be clipped away). */}
+        {}
         <div className="-mt-1" style={{ filter: "drop-shadow(0 10px 12px rgba(0, 0, 0, 0.28))" }}>
         <div
           className="relative px-5 pb-4 pt-7"
@@ -164,7 +157,7 @@ export function HangTag({ text, className = "", stringLength = "var(--section-y)
             rotate: "-2deg",
           }}
         >
-          {/* Punched hole with reinforcement ring */}
+          {}
           <span
             className="absolute left-1/2 top-2.5 h-3 w-3 -translate-x-1/2 rounded-full border-[3px]"
             style={{ borderColor: "#d8cfbb", backgroundColor: "var(--background)" }}

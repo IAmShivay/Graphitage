@@ -4,13 +4,12 @@ import { Fragment, useRef, useState } from "react";
 import { motion, useSpring } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
 import { SectionLabel } from "./section-label";
-import { HangTag } from "./annotation";
 import { Stretch } from "./stretch";
 
 export const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
 export const EASE_IN_OUT_QUART = [0.76, 0, 0.24, 1] as const;
 
-// Every reveal plays once, slightly before the element is fully on screen.
+
 const VIEWPORT = { once: true, margin: "0px 0px -8% 0px" } as const;
 
 const CLIP_FROM = {
@@ -29,7 +28,7 @@ interface RevealProps {
 
 const CHAR_STAGGER = 0.028;
 
-/** Splits a string into per-letter spans (grouped by word so lines still wrap naturally). */
+
 function SplitChars({ text, delay, onDone }: { text: string; delay: number; onDone: () => void }) {
   const words = text.split(" ");
   const total = text.replace(/ /g, "").length;
@@ -61,10 +60,7 @@ function SplitChars({ text, delay, onDone }: { text: string; delay: number; onDo
   ));
 }
 
-/**
- * Headline line that rises out of an invisible mask — whole line, or letter by letter with `split`.
- * The mask is dropped once done so glows aren't clipped.
- */
+
 export function MaskLine({
   children,
   delay = 0,
@@ -77,7 +73,7 @@ export function MaskLine({
   const splitText = split && typeof children === "string" ? children : null;
 
   return (
-    // The outer span is what's observed: the inner one starts clipped, so it never "intersects".
+    
     <motion.span
       initial="hidden"
       whileInView="shown"
@@ -116,7 +112,7 @@ function clamp(value: number, max: number) {
   return Math.max(-max, Math.min(max, value));
 }
 
-/** Pulls its child toward the cursor while hovered, then springs back. */
+
 export function Magnetic({ children, strength = 0.2, className = "" }: { children: ReactNode; strength?: number; className?: string }) {
   const ref = useRef<HTMLDivElement | null>(null);
   const spring = { stiffness: 220, damping: 16, mass: 0.4 };
@@ -144,7 +140,7 @@ export function Magnetic({ children, strength = 0.2, className = "" }: { childre
   );
 }
 
-/** Panel that wipes open with a clip-path, then drops the clip so shadows/glows show. */
+
 export function ClipReveal({
   children,
   delay = 0,
@@ -173,7 +169,7 @@ export function ClipReveal({
   );
 }
 
-/** Small element that springs in from nothing, like the avatar chips in the reference. */
+
 export function Pop({ children, delay = 0, className, style }: RevealProps) {
   return (
     <motion.div
@@ -189,7 +185,7 @@ export function Pop({ children, delay = 0, className, style }: RevealProps) {
   );
 }
 
-/** Soft rise for body copy (transform + opacity only, to stay cheap for INP). */
+
 export function FadeUp({ children, delay = 0, className, style }: RevealProps) {
   return (
     <motion.div
@@ -205,7 +201,7 @@ export function FadeUp({ children, delay = 0, className, style }: RevealProps) {
   );
 }
 
-/** Content lies tilted back in perspective and stands up once as it enters the viewport, then stays put. */
+
 export function TiltIn({ children, className = "", style }: Omit<RevealProps, "delay">) {
   return (
     <motion.div
@@ -224,7 +220,7 @@ export function TiltIn({ children, className = "", style }: Omit<RevealProps, "d
 const WORDS_RANGE_START = 15;
 const WORDS_RANGE_SPAN = 40;
 
-/** Paragraph whose words light up one by one as it scrolls through the viewport. */
+
 export function ScrollWords({ text, className = "", style }: { text: string; className?: string; style?: CSSProperties }) {
   const words = text.split(" ");
   const step = WORDS_RANGE_SPAN / words.length;
@@ -319,13 +315,12 @@ function HeadingLine({ line, index, variant }: { line: string; index: number; va
   );
 }
 
-/** Shared section opener: section label, display heading with a per-section entrance, optional intro copy. */
-export function SectionHeader({ eyebrow, lines, intro, note, split = false, variant, layout = "split", className = "" }: SectionHeaderProps) {
+
+export function SectionHeader({ eyebrow, lines, intro, split = false, variant, layout = "split", className = "" }: SectionHeaderProps) {
   const resolved: HeadingVariant = variant ?? (split ? "letters" : "rise");
   const classes = LAYOUT_CLASSES[layout];
   return (
     <div className={`relative grid gap-8 ${classes.root} ${className}`}>
-      {note && <HangTag text={note} stringLength="calc(var(--section-y) * 0.38)" className="absolute right-[12%] top-[calc(var(--section-y)*-1)] z-10 hidden lg:flex" />}
       <div className={classes.heading}>
         <SectionLabel text={eyebrow} className="mb-6" />
         <h2 className="display-section font-black uppercase">

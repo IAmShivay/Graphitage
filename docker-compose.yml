@@ -1,9 +1,6 @@
 name: graphitage-frontend
 
 services:
-  # ==========================================
-  # Next.js Frontend Service
-  # ==========================================
   frontend:
     build:
       context: .

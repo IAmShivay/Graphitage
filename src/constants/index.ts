@@ -82,15 +82,22 @@ export const HERO_STRINGS = {
   BRAND_CARD_LABEL: (name: string) => `View ${name} showcase`,
 } as const;
 
+export const TAGLINE_STRINGS = {
+  EYEBROW: 'What we do',
+  LEAD: '3D product films, brands and launch campaigns',
+  REST: 'for hardware and consumer brands.',
+  NOTE: 'One studio, from first frame to launch day.',
+} as const;
+
 export const FOUNDER_STRINGS = {
-  VIDEO_TITLE: 'Graphitage Production Showcase',
+  VIDEO_TITLE: '3D Product Animation Showreel 2026 — Renderly',
   PLAY_LABEL: 'Play Video',
   PAUSE_LABEL: 'Pause Video',
   MUTE_LABEL: 'Mute Audio',
   UNMUTE_LABEL: 'Unmute Audio',
   EXPAND_LABEL: 'Fullscreen',
-  YOUTUBE_EMBED_URL: 'https://www.youtube-nocookie.com/embed/n1N_ZIP5x3M?autoplay=1&mute=1&loop=1&playlist=n1N_ZIP5x3M&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1',
-  YOUTUBE_DIRECT_URL: 'https://youtu.be/n1N_ZIP5x3M',
+  YOUTUBE_EMBED_URL: 'https://www.youtube-nocookie.com/embed/52gnJmOy68Y?autoplay=1&mute=1&loop=1&playlist=52gnJmOy68Y&controls=0&modestbranding=1&rel=0&playsinline=1&enablejsapi=1',
+  YOUTUBE_DIRECT_URL: 'https://youtu.be/52gnJmOy68Y',
 } as const;
 
 export const NAV_STRINGS = {
@@ -102,7 +109,7 @@ export const NAV_STRINGS = {
   MENU_LABEL: 'Open navigation menu',
   CLOSE_LABEL: 'Close navigation menu',
   TRACK_PROJECT: 'Track project',
-  // Each link smooth-scrolls to its home-page section (no # in the URL); service cards open the dedicated pages.
+
   NAV_LINKS: [
     { label: 'Work', section: 'work' },
     { label: 'Services', section: 'services' },
@@ -115,6 +122,8 @@ export const NAV_STRINGS = {
 export const THEME_STRINGS = {
   MENU_LABEL: 'Theme',
   MODE_LABEL: 'Mode',
+  PALETTE_LABEL: 'Palette',
+  PALETTE_HINT: 'each palette ships dark + light',
   SOUND_LABEL: 'Interface sounds',
   SOUND_HINT: 'soft keyboard clicks',
   CLOSE_LABEL: 'Close theme menu',
@@ -124,16 +133,14 @@ export const THEME_STRINGS = {
   SWITCH_TO_LIGHT: 'Switch to light mode',
 } as const;
 
-// Drop the real files at these paths; both slots hide gracefully while they are missing.
 export const HERO_MEDIA = {
   BG_VIDEO: '/videos/hero-bg.mp4',
   BG_POSTER: '/images/hero-bg-poster.jpg',
   REEL_WATCH_BASE: 'https://www.youtube.com/shorts/',
-  // YouTube's own thumbnail doubles as the poster until (and while) the MP4 loads.
+
   REEL_THUMB_BASE: 'https://i.ytimg.com/vi/',
   REEL_THUMB_FILE: '/hqdefault.jpg',
-  // Hero reel phones, left → centre → right. Self-hosted MP4s play in a native <video> (hardware-decoded,
-  // far lighter than YouTube embeds); `youtubeId` powers the poster and the "Watch on YouTube" button.
+
   REELS: [
     { video: '/videos/reels/reel-1.mp4', youtubeId: 'GA4yup2n1Q0' },
     { video: '/videos/reels/reel-2.mp4', youtubeId: 'GA4yup2n1Q0' },
@@ -141,7 +148,6 @@ export const HERO_MEDIA = {
   ],
 } as const;
 
-// Hero "live campaign" reel: counters sprint to TARGET, then keep ticking by up to TICK.
 export const REEL_STRINGS = {
   LIVE_LABEL: 'Live campaign',
   TRENDING_LABEL: 'Trending',
@@ -154,7 +160,6 @@ export const REEL_STRINGS = {
   ],
 } as const;
 
-// Handwritten margin notes — kept short, true and useful.
 export const NOTE_STRINGS = {
   HERO_REELS: 'recent reels — tap one to watch',
   SERVICES: 'pick one, or all five',
@@ -165,7 +170,6 @@ export const NOTE_STRINGS = {
   PRICING: 'quoted before we start, not after',
 } as const;
 
-// Workbench strip: product categories we shoot, captioned with the clients we've done them for.
 export const BENCH_STRINGS = {
   ARIA_LABEL: 'Products we create for: keyboards, gaming mice, controllers, audio, phones and smart luggage',
   LABELS: {
@@ -190,24 +194,35 @@ export const SECTION_IDS = {
   CONTACT: 'contact',
   CLIENTS: 'clients',
   WHY_US: 'why-us',
+  TAGLINE: 'tagline',
 } as const;
 
 export const PALETTE = {
   ATTRIBUTE: 'data-palette',
-  DEFAULT: 'infinity',
+  DEFAULT: 'aqua',
 } as const;
 
+export const THEME_PALETTES = [
+  { id: 'aqua', label: 'Aqua Splash', swatches: { dark: ['#081416', '#4FD1D9', '#EAF5F3'], light: ['#F2F1EA', '#0E7C86', '#0D1B1D'] } },
+  { id: 'cobalt', label: 'Luminous Blue', swatches: { dark: ['#0C1122', '#7FA6FF', '#EEF2FF'], light: ['#F1F3FA', '#2449D8', '#0D1330'] } },
+  { id: 'forest', label: 'Deep Green', swatches: { dark: ['#0B1410', '#5FC79A', '#EAF4EE'], light: ['#F0F0E8', '#1E6B4E', '#0E1A15'] } },
+  { id: 'ember', label: 'Energy Orange', swatches: { dark: ['#16100C', '#FF8547', '#FAF0E8'], light: ['#F7F1EA', '#C24A12', '#1F1510'] } },
+  { id: 'clay', label: 'Clay & Pop', swatches: { dark: ['#151210', '#F08CA8', '#F6EEE8'], light: ['#F4EFE9', '#A8452A', '#1F1815'] } },
+] as const;
+
+export type ThemePaletteId = (typeof THEME_PALETTES)[number]['id'];
+
 export const SHARE_IMAGE_COLORS = {
-  GROUND: '#05061a',
-  INK: '#eaf2ff',
-  MUTED: '#8a91b8',
-  ACCENT: '#3346ff',
-  ACCENT_2: '#bfe3ff',
-  ACCENT_INK: '#8c9bff',
-  ACCENT_EDGE: '#1f2fe0',
-  CONTRAST: '#ffffff',
-  KEY: '#0e1233',
-  KEY_EDGE: '#1d2356',
+  GROUND: '#161514',
+  INK: '#f0eee9',
+  MUTED: '#b3ada2',
+  ACCENT: '#d9a0ae',
+  ACCENT_2: '#f0eee9',
+  ACCENT_INK: '#e3b3bf',
+  ACCENT_EDGE: '#5b2333',
+  CONTRAST: '#1a1a1a',
+  KEY: '#232221',
+  KEY_EDGE: '#5b2333',
 } as const;
 
 export const STORAGE_KEYS = {
@@ -467,8 +482,8 @@ export const SEO_STRINGS = {
   KEYWORDS: ['3D product animation', 'CGI studio India', 'product visualization', 'commercial video production', 'brand identity design', 'website development', 'creative agency Durgapur', 'West Bengal'],
   NOT_FOUND_TITLE: 'Page not found',
   NOT_FOUND_DESCRIPTION: 'This page does not exist or has moved. Head back to Graphitage to see our 3D, video, branding and web work.',
-  THEME_COLOR_DARK: '#05061a',
-  THEME_COLOR_LIGHT: '#eef3fb',
+  THEME_COLOR_DARK: '#161514',
+  THEME_COLOR_LIGHT: '#f0eee9',
   MANIFEST_SHORT_NAME: 'Graphitage',
   LOGO_PATH: '/brands/logo.png',
   FAVICON_PATH: '/favicon.ico',

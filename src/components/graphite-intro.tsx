@@ -5,14 +5,6 @@ import { motion } from "framer-motion";
 import { INTRO_STRINGS, NAV_STRINGS, STORAGE_KEYS } from "@/constants/index";
 import { EASE_IN_OUT_QUART, EASE_OUT_EXPO } from "./reveal";
 
-/**
- * "The first mark" — a graphite intro.
- *
- * A pencil tip draws the G in one continuous stroke, dust falls from the line, the wordmark is
- * pressed in underneath, and then a soft eraser pass wipes the whole sheet away to reveal the page.
- * It plays once per session, never for reduced-motion visitors, and can be skipped with Escape.
- */
-
 const G_PATH = "M184.3 66A84 84 0 1 0 168.2 188.8V148H134";
 const TIP = { x: 134, y: 148 };
 
@@ -29,8 +21,6 @@ const T = {
 const REVEAL_MS = 860;
 const TOTAL_MS = 3320;
 
-// Round caps render a dot even at zero path length, so each stroke is held invisible until its
-// very first frame of drawing. The opacity snap is near-instant, so no start cap is ever visible.
 const STROKE_REVEAL = { delay: T.drawDelay, duration: 0.01 } as const;
 
 const INTRO_CLASS = "gt-intro";
@@ -70,7 +60,7 @@ function GraphiteMark() {
       className="relative z-10 h-auto"
       style={{ width: "clamp(10rem, 23vw, 18rem)" }}
     >
-      {/* Soft graphite bloom under the line. */}
+      {}
       <motion.path
         d={G_PATH}
         stroke="var(--foreground)"
@@ -86,7 +76,7 @@ function GraphiteMark() {
         }}
       />
 
-      {/* A looser second pass, as if the pencil went over the line twice. */}
+      {}
       <motion.path
         d={G_PATH}
         transform="translate(1.6 -1.8)"
@@ -117,7 +107,7 @@ function GraphiteMark() {
         }}
       />
 
-      {/* Graphite dust shaken loose while the G is drawn. */}
+      {}
       {DUST.map((d) => (
         <motion.circle
           key={`${d.x}-${d.y}`}
@@ -131,8 +121,7 @@ function GraphiteMark() {
         />
       ))}
 
-      {/* The tip is a short accent dash riding the same trim values as the stroke, so it can never
-          drift ahead of the line. */}
+      {}
       <motion.path
         d={G_PATH}
         stroke="var(--brand-accent)"
@@ -146,7 +135,7 @@ function GraphiteMark() {
         }}
       />
 
-      {/* One sharpening flick off the end of the stroke. */}
+      {}
       <motion.path
         d={`M${TIP.x} ${TIP.y} L118 164`}
         stroke="var(--brand-accent)"
@@ -193,7 +182,7 @@ export function GraphiteIntro() {
       try {
         alreadySeen = sessionStorage.getItem(STORAGE_KEYS.INTRO_SEEN) === "1";
       } catch {
-        // Storage blocked — treat it as a first visit.
+
       }
     }
 
@@ -209,7 +198,7 @@ export function GraphiteIntro() {
     try {
       sessionStorage.setItem(STORAGE_KEYS.INTRO_SEEN, "1");
     } catch {
-      // Storage blocked — the intro simply plays again on the next visit.
+
     }
 
     if (forced) html.classList.add(FORCE_CLASS);
@@ -245,7 +234,7 @@ export function GraphiteIntro() {
         animate={{ clipPath: revealing ? "inset(0% 0% 0% 100%)" : "inset(0% 0% 0% 0%)" }}
         transition={{ duration: REVEAL_MS / 1000, ease: EASE_IN_OUT_QUART }}
       >
-        {/* Paper tone + a low accent glow behind the mark. */}
+        {}
         <div
           aria-hidden
           className="absolute inset-0"
@@ -335,7 +324,7 @@ export function GraphiteIntro() {
         </motion.button>
       </motion.div>
 
-      {/* The eraser pass: a smudged graphite trail whose leading edge is the reveal. */}
+      {}
       <motion.div
         aria-hidden
         className="pointer-events-none absolute inset-y-0 z-20 w-[18vw] max-w-[220px] -translate-x-full"

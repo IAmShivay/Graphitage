@@ -1,9 +1,8 @@
 import { UI_MESSAGES } from "@/constants/index";
 import { Navbar } from "./navbar";
-import { PageRuler } from "./page-ruler";
 import { SmoothScroll } from "./smooth-scroll";
 
-/** Common page frame: smooth scrolling, theme background, the floating navbar and the scroll ruler. */
+
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
     <SmoothScroll>
@@ -19,7 +18,6 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           {UI_MESSAGES.SKIP_TO_CONTENT}
         </a>
         <Navbar />
-        <PageRuler />
         <main id={UI_MESSAGES.MAIN_CONTENT_ID} tabIndex={-1}>{children}</main>
       </div>
     </SmoothScroll>

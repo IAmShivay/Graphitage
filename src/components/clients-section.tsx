@@ -58,7 +58,7 @@ const FilmCard = memo(function FilmCard({ entry, index, playingIndex, onPlayingC
       data-index={index}
       aria-roledescription="slide"
       aria-label={entry.client}
-      className="film-card relative aspect-[9/16] w-[74vw] shrink-0 overflow-hidden rounded-[26px] border sm:w-[17rem] sm:rotate-[var(--tilt)] sm:transition-[rotate,translate] sm:duration-500 sm:ease-[cubic-bezier(0.16,1,0.3,1)] sm:hover:rotate-0 sm:hover:-translate-y-1.5 lg:w-[18.5rem]"
+      className="film-card relative aspect-[4/5] w-[62vw] shrink-0 overflow-hidden rounded-[22px] border sm:w-[15.5rem] sm:rounded-[26px] lg:w-[17rem] sm:rotate-[var(--tilt)] sm:transition-[rotate,translate] sm:duration-500 sm:ease-[cubic-bezier(0.16,1,0.3,1)] sm:hover:rotate-0 sm:hover:-translate-y-1.5"
       style={{ "--tilt": `${TILTS[index % TILTS.length]}deg`, borderColor: playing ? "rgba(var(--brand-accent-rgb), 0.6)" : "var(--card-border)", backgroundColor: "var(--card-bg)" } as CSSProperties}
     >
       {hasVideo ? (
@@ -89,10 +89,7 @@ const FilmCard = memo(function FilmCard({ entry, index, playingIndex, onPlayingC
       ) : (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 pb-16">
           <span aria-hidden className="grain absolute inset-0" />
-          <span
-            className="relative rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]"
-            style={{ borderColor: "var(--card-border)", color: "var(--text-muted)", backgroundColor: "var(--background)" }}
-          >
+          <span className="relative font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--text-muted)" }}>
             {CLIENTS_STRINGS.EDITING_BADGE}
           </span>
           <span
@@ -329,12 +326,13 @@ export function ClientsSection() {
   return (
     <section
       id={SECTION_IDS.CLIENTS}
-      className="defer-render section-y relative border-t overflow-hidden"
+      className="defer-render relative overflow-hidden border-t py-12 sm:py-[clamp(3.5rem,6vw,5.5rem)]"
       style={{ borderColor: "var(--card-border)" }}
     >
       <div className="container-wide">
         <SectionHeader
           variant="stretch"
+          className="mx-auto gap-4 text-left [&_h2]:!text-[clamp(1.9rem,9vw,3rem)] [&_h2]:!leading-[0.95] [&_.mb-6]:mb-3 [&_p]:!text-sm sm:gap-5 sm:[&_h2]:!text-[clamp(2.2rem,4.4vw,3.8rem)] [&_.mb-6]:sm:mb-4 sm:[&_p]:!text-base"
           note={NOTE_STRINGS.CLIENTS}
           eyebrow={CLIENTS_STRINGS.EYEBROW}
           lines={[CLIENTS_STRINGS.TITLE_LINE_1, CLIENTS_STRINGS.TITLE_LINE_2]}
@@ -391,14 +389,14 @@ export function ClientsSection() {
             drag.current.moved = false;
           }
         }}
-        className="film-track no-scrollbar stack-lg snap-x snap-mandatory overflow-x-auto overscroll-x-contain cursor-grab select-none [scroll-padding-inline:13vw] sm:[scroll-padding-inline:var(--film-pad)_var(--gutter)]"
+        className="film-track no-scrollbar mt-6 snap-x snap-mandatory overflow-x-auto overscroll-x-contain cursor-grab select-none [scroll-padding-inline:19vw] sm:mt-8 sm:[scroll-padding-inline:var(--film-pad)_var(--gutter)]"
         style={{ scrollbarWidth: "none", "--film-pad": "max(var(--gutter),calc((100% - var(--content-max)) / 2 + var(--gutter)))" } as CSSProperties}
       >
         <motion.div
           ref={contentRef}
           initial="hidden"
           animate={revealed ? "shown" : "hidden"}
-          className="relative flex w-max items-center gap-3 py-8 px-[13vw] sm:gap-5 sm:pr-[var(--gutter)] sm:pl-[var(--film-pad)]"
+          className="relative flex w-max items-center gap-3 py-3 px-[19vw] sm:gap-5 sm:py-4 sm:pr-[var(--gutter)] sm:pl-[var(--film-pad)]"
         >
           {ENTRIES.map((entry, i) => (
             <motion.div key={entry.client} className="shrink-0 snap-center sm:snap-start" custom={i} variants={dealVariants}>
@@ -408,7 +406,7 @@ export function ClientsSection() {
         </motion.div>
       </div>
 
-      <div className="container-wide mt-4 flex items-center justify-between gap-4">
+      <div className="container-wide mt-6 flex items-center justify-between gap-4 sm:mt-8">
         <div className="relative hidden h-11 w-56 sm:block">
           <Annotation text={CLIENTS_STRINGS.SWIPE_NOTE} arrow="down-right" tilt={-5} delay={0.3} className="absolute left-0 -top-6 flex" />
         </div>

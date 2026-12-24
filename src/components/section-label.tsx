@@ -3,10 +3,6 @@
 import { motion } from "framer-motion";
 import { EASE_OUT_EXPO } from "./reveal";
 
-/**
- * Section label: one specific, plainly set line that only this studio could write — no numbering,
- * no decorative glyphs. It simply eases in ahead of the heading.
- */
 export function SectionLabel({ text, delay = 0, className = "" }: { text: string; delay?: number; className?: string }) {
   return (
     <motion.p
