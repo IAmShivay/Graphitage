@@ -21,7 +21,7 @@ export function AssuranceBand() {
           <div className="lg:col-span-4">
             <span
               className="inline-flex h-11 w-11 items-center justify-center rounded-2xl"
-              style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+              style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
             >
               <ShieldCheck aria-hidden className="h-5 w-5" />
             </span>
@@ -41,7 +41,7 @@ export function AssuranceBand() {
                 >
                   <span
                     className="inline-flex h-9 w-9 items-center justify-center rounded-xl"
-                    style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                    style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
                   >
                     <Icon aria-hidden className="h-4 w-4" />
                   </span>

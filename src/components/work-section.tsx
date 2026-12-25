@@ -155,7 +155,7 @@ function WorkSpotlightModal({ client, onClose }: { client: WorkClient | null; on
                   <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                     {service.items.map((item) => (
                       <li key={item.title} className="flex items-center gap-2 text-xs sm:text-sm" style={{ color: "var(--foreground)" }}>
-                        <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: "var(--brand-accent)" }} />
+                        <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: "var(--brand-fill)" }} />
                         <span>{item.title}</span>
                       </li>
                     ))}
@@ -177,7 +177,7 @@ function WorkSpotlightModal({ client, onClose }: { client: WorkClient | null; on
               )}
               <FunnelCta
                 className="ml-auto inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-xs font-black uppercase tracking-wider transition-all hover:brightness-110"
-                style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
               />
             </footer>
           </motion.section>
@@ -251,7 +251,7 @@ export function WorkSection() {
                 <span
                   aria-hidden
                   className={`absolute inset-x-1 -bottom-0.5 h-[2px] origin-left rounded-full transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`}
-                  style={{ backgroundColor: "var(--brand-accent)" }}
+                  style={{ background: "var(--brand-fill)" }}
                 />
               </button>
             );

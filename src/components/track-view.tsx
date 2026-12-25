@@ -20,8 +20,8 @@ const RULER_TICKS = "repeating-linear-gradient(90deg, var(--card-border) 0 1px, 
 function LiveDot() {
   return (
     <span aria-hidden className="relative flex h-2 w-2">
-      <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ backgroundColor: "var(--brand-accent)" }} />
-      <span className="relative h-2 w-2 rounded-full" style={{ backgroundColor: "var(--brand-accent)" }} />
+      <span className="absolute inset-0 animate-ping rounded-full opacity-60" style={{ background: "var(--brand-fill)" }} />
+      <span className="relative h-2 w-2 rounded-full" style={{ background: "var(--brand-fill)" }} />
     </span>
   );
 }
@@ -33,7 +33,7 @@ function ProgressRuler({ progress }: { progress: number }) {
       <div className="h-3 overflow-hidden rounded-full border" style={{ borderColor: "var(--card-border)", backgroundColor: "var(--background)" }}>
         <motion.div
           className="h-full rounded-full"
-          style={{ backgroundColor: "var(--brand-accent)" }}
+          style={{ background: "var(--brand-fill)" }}
           initial={{ width: 0 }}
           animate={{ width: `${progress}%` }}
           transition={{ duration: 1.1, ease: EASE_OUT_EXPO, delay: 0.2 }}

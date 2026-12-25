@@ -50,7 +50,7 @@ export function KineticMesh() {
     >
       <div
         className="absolute inset-0 rounded-full blur-md opacity-25 group-hover:opacity-45 transition-opacity duration-300 pointer-events-none"
-        style={{ backgroundColor: "var(--brand-accent)" }}
+        style={{ background: "var(--brand-fill)" }}
       />
 
       <motion.div

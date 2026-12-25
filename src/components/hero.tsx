@@ -128,7 +128,7 @@ export function Hero() {
               <Magnetic>
                 <ClipReveal from="left" radius="999px" delay={T.CTA}>
                   <FunnelCta
-                    style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                    style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
                     className="w-full inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-xs font-black uppercase tracking-wider whitespace-nowrap hover:brightness-110 transition-all group"
                     trailing={<ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
                   />

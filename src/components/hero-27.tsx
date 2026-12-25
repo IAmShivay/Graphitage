@@ -82,7 +82,7 @@ export function Hero27() {
             type="button"
             onClick={() => scrollToSection(SECTION_IDS.CONTACT)}
             className="group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-bold transition-transform hover:-translate-y-0.5"
-            style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)", boxShadow: "0 12px 40px var(--brand-accent-glow)" }}
+            style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)", boxShadow: "0 12px 40px var(--brand-accent-glow)" }}
           >
             Start a project
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

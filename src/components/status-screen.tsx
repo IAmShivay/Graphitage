@@ -45,5 +45,5 @@ export const PRIMARY_ACTION =
   "inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-xs font-black uppercase tracking-wider transition-all hover:brightness-110";
 export const SECONDARY_ACTION =
   "inline-flex items-center justify-center gap-2 rounded-full border px-7 py-3.5 text-xs font-bold uppercase tracking-wider transition-colors hover:border-[var(--brand-accent)]";
-export const PRIMARY_STYLE = { backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" };
+export const PRIMARY_STYLE = { background: "var(--brand-fill)", color: "var(--brand-contrast)" };
 export const SECONDARY_STYLE = { backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" };

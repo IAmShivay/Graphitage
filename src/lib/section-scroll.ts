@@ -1,7 +1,8 @@
 
 
 const PENDING_KEY = "graphitage_pending_section";
-const SECTION_OFFSET = -24;
+const FALLBACK_HEADER_OFFSET = 24;
+const HEADER_CLEARANCE = 14;
 const SCROLL_SETTLE_MS = 1200;
 
 
@@ -22,7 +23,9 @@ export function scrollToSection(id: string, immediate = false): boolean {
   
   const root = document.documentElement;
   root.classList.add("render-all");
-  const top = target.getBoundingClientRect().top + window.scrollY + SECTION_OFFSET;
+  const header = document.querySelector<HTMLElement>("header");
+  const offset = header ? header.getBoundingClientRect().height + HEADER_CLEARANCE : FALLBACK_HEADER_OFFSET;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
   window.scrollTo({ top, behavior: immediate ? "auto" : "smooth" });
   window.setTimeout(() => root.classList.remove("render-all"), SCROLL_SETTLE_MS);
   return true;

@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PROCESS_STRINGS } from "@/constants/index";
+import { PROCESS_STRINGS, SECTION_IDS } from "@/constants/index";
 import { EASE_OUT_EXPO, SectionHeader } from "./reveal";
 
 export function ProcessSection() {
   return (
-    <section className="defer-render relative overflow-hidden border-t py-14 sm:py-[var(--section-y)]" style={{ borderColor: "var(--card-border)" }}>
+    <section id={SECTION_IDS.PROCESS} className="defer-render relative overflow-hidden border-t py-14 sm:py-[var(--section-y)]" style={{ borderColor: "var(--card-border)" }}>
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0"
@@ -49,7 +49,7 @@ export function ProcessSection() {
                   >
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="h-2 w-2 rounded-full transition-transform duration-300 group-hover:scale-150" style={{ backgroundColor: "var(--brand-accent)" }} />
+                  <span className="h-2 w-2 rounded-full transition-transform duration-300 group-hover:scale-150" style={{ background: "var(--brand-fill)" }} />
                 </div>
 
                 <div className="relative mt-6">

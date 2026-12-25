@@ -36,7 +36,7 @@ export function PageHeader({ title, subtitle, actions, eyebrow }: { title: strin
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "destructive";
 
 const BUTTON_STYLES: Record<ButtonVariant, CSSProperties> = {
-  primary: { backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)", borderColor: "transparent" },
+  primary: { background: "var(--brand-fill)", color: "var(--brand-contrast)", borderColor: "transparent" },
   secondary: { backgroundColor: "var(--card-bg)", color: "var(--foreground)", borderColor: "var(--card-border)" },
   ghost: { backgroundColor: "transparent", color: "var(--foreground)", borderColor: "transparent" },
   danger: { backgroundColor: "transparent", color: "var(--admin-danger)", borderColor: "color-mix(in srgb, var(--admin-danger) 40%, transparent)" },
@@ -358,7 +358,7 @@ export function Avatar({ name, url, size = 32 }: { name: string | null | undefin
 export function ProgressBar({ percent, className }: { percent: number; className?: string }) {
   return (
     <div className={cx("h-1.5 w-full overflow-hidden rounded-full", className)} style={{ backgroundColor: "var(--card-border)" }} role="progressbar" aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
-      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.min(100, Math.max(0, percent))}%`, backgroundColor: "var(--brand-accent)" }} />
+      <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${Math.min(100, Math.max(0, percent))}%`, background: "var(--brand-fill)" }} />
     </div>
   );
 }

@@ -150,7 +150,7 @@ export function ProjectForm({ open, onClose, project }: ProjectFormProps) {
                     onClick={() => toggleMember(person.value)}
                     disabled={form.ownerId === person.value}
                     className="rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors"
-                    style={active ? { backgroundColor: "var(--brand-accent)", borderColor: "var(--brand-accent)", color: "var(--brand-contrast)" } : { borderColor: "var(--card-border)" }}
+                    style={active ? { background: "var(--brand-fill)", borderColor: "var(--brand-accent)", color: "var(--brand-contrast)" } : { borderColor: "var(--card-border)" }}
                   >
                     {person.label}
                   </button>

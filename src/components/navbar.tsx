@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { useScrolledPast } from "@/hooks/use-scrolled-past";
 import { ArrowRight, ArrowUpRight, CornerDownLeft, Radar } from "lucide-react";
 import { NAV_STRINGS, ROUTES, SECTION_IDS } from "@/constants/index";
@@ -54,16 +55,15 @@ const openTrackInPlace = (event: MouseEvent<HTMLAnchorElement>) => {
 
 function Logo() {
   return (
-    <Link href="/" className="flex items-center gap-2.5 group">
-      <span
-        style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast, #000000)" }}
-        className="relative w-8 h-8 rounded-lg flex items-center justify-center font-display font-black text-sm transition-transform duration-300 group-hover:-rotate-6"
-      >
-        G
-      </span>
-      <span className="font-display font-extrabold tracking-widest text-base sm:text-lg" style={{ color: "var(--foreground)" }}>
-        {NAV_STRINGS.BRAND_NAME}
-      </span>
+    <Link href="/" className="group inline-flex items-center" aria-label={`${NAV_STRINGS.BRAND_NAME} — home`}>
+      <Image
+        src="/brands/graphitage-logo.png"
+        alt={NAV_STRINGS.BRAND_NAME}
+        width={125}
+        height={34}
+        priority
+        className="gt-logo h-7 w-auto transition-opacity duration-300 group-hover:opacity-80 sm:h-8"
+      />
     </Link>
   );
 }
@@ -72,21 +72,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const activeSection = useActiveSection(SECTION_KEYS);
   const scrolled = useScrolledPast(NAV_SCROLL_OFFSET);
-  const { scrollY, scrollYProgress } = useScroll();
-  const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.4 });
-  const [hidden, setHidden] = useState(false);
-  const lastScroll = useRef(0);
   const menuKeyRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLDivElement | null>(null);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    if (open) return;
-    const goingDown = latest > lastScroll.current && latest > 160;
-    const goingUp = latest < lastScroll.current;
-    if (goingDown) setHidden(true);
-    else if (goingUp || latest <= 160) setHidden(false);
-    lastScroll.current = latest;
-  });
 
   const closeMenu = useCallback((restoreFocus = true) => {
     setScrollLocked(false);
@@ -114,112 +101,80 @@ export function Navbar() {
   return (
     <>
       <motion.header
-        className="fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-300"
-        style={{
-          backgroundColor: scrolled ? "var(--nav-bg)" : "transparent",
-          backdropFilter: scrolled ? "blur(12px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(12px)" : "none",
-          borderBottom: `1px solid ${scrolled ? "var(--card-border)" : "transparent"}`,
-        }}
-        initial={{ y: -64, opacity: 0 }}
-        animate={{ y: hidden ? "-110%" : 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
+        className="fixed inset-x-0 top-0 z-50"
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: EASE_OUT_EXPO }}
       >
-        <nav className="container-wide flex items-center justify-between gap-4 py-3.5">
-          <motion.div {...fadeUp(0.05)} className="flex items-center gap-4">
-            <Logo />
-            <span className="hidden items-center gap-2 sm:flex">
-              <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "var(--signal)" }} />
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em]" style={{ color: "var(--text-muted)" }}>
-                Available for launches
-              </span>
-            </span>
-          </motion.div>
+        {/* Sticky header: wordmark left, section links centred (no numbering), actions right. Tightens and gains its ground on scroll. */}
+        <div className={`masthead${scrolled ? " is-condensed" : ""}`}>
+          <span aria-hidden className="masthead__spine" />
+          <div className="container-wide">
+            <div className="masthead__bar">
+              <div className="masthead__logo">
+                <Logo />
+              </div>
 
-          <motion.nav
-            aria-label="Primary"
-            {...fadeUp(0.1)}
-            className="hidden items-center md:flex"
-          >
-            {NAV_STRINGS.NAV_LINKS.map((link, i) => {
-              const current = activeSection === link.section;
-              return (
-                <SectionLink
-                  key={link.label}
-                  section={link.section}
-                  aria-current={current ? "location" : undefined}
-                  className="group relative flex items-center gap-3 px-4 py-2 lg:px-6"
-                  style={{ color: current ? "var(--foreground)" : "var(--text-muted)" }}
+              <nav aria-label="Primary" className="masthead__links">
+                {NAV_STRINGS.NAV_LINKS.map((link) => {
+                  const current = activeSection === link.section;
+                  return (
+                    <SectionLink
+                      key={link.label}
+                      section={link.section}
+                      aria-current={current ? "location" : undefined}
+                      data-pressed={current ? "true" : undefined}
+                      className="masthead__link"
+                    >
+                      {current && (
+                        <motion.span
+                          layoutId="nav-thumb"
+                          aria-hidden
+                          className="masthead__thumb"
+                          transition={{ type: "spring", stiffness: 520, damping: 40 }}
+                        />
+                      )}
+                      <span className="relative">{link.label}</span>
+                    </SectionLink>
+                  );
+                })}
+              </nav>
+
+              <div className="masthead__actions">
+                <Link
+                  href={ROUTES.TRACK}
+                  onClick={openTrackInPlace}
+                  aria-label={NAV_STRINGS.TRACK_PROJECT}
+                  className="masthead__textlink hidden lg:inline-flex"
                 >
-                  {i > 0 && (
-                    <span aria-hidden className="absolute left-0 top-1/2 h-3 w-px -translate-y-1/2" style={{ backgroundColor: "var(--card-border)" }} />
-                  )}
-                  <span className="relative block overflow-hidden text-[13px] font-semibold tracking-wide leading-5">
-                    <span className="block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
-                      {link.label}
-                    </span>
-                    <span aria-hidden className="absolute inset-x-0 top-full block transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full" style={{ color: "var(--brand-accent)" }}>
-                      {link.label}
-                    </span>
-                  </span>
-                  {current && (
-                    <motion.span
-                      layoutId="desktop-nav-line"
-                      aria-hidden
-                      className="absolute inset-x-4 -bottom-0.5 h-[2px] rounded-full lg:inset-x-6"
-                      style={{ background: "var(--brand-gradient)" }}
-                      transition={{ type: "spring", stiffness: 520, damping: 38 }}
-                    />
-                  )}
+                  <Radar className="h-3.5 w-3.5" aria-hidden />
+                  <span>{NAV_STRINGS.TRACK_PROJECT}</span>
+                </Link>
+                <ThemeSwitcher />
+                <SectionLink section={SECTION_IDS.CONTACT} className="nav-cta group">
+                  <span>{NAV_STRINGS.LETS_TALK}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
                 </SectionLink>
-              );
-            })}
-          </motion.nav>
-
-          <motion.div {...fadeUp(0.16)} className="flex items-center gap-2 sm:gap-2.5">
-            <Link
-              href={ROUTES.TRACK}
-              onClick={openTrackInPlace}
-              aria-label={NAV_STRINGS.TRACK_PROJECT}
-              title={NAV_STRINGS.TRACK_PROJECT}
-              className="hidden h-10 w-10 items-center justify-center rounded-full border transition-all hover:-translate-y-0.5 hover:border-[var(--brand-accent)] md:inline-flex"
-              style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--accent-ink)" }}
-            >
-              <Radar className="h-4 w-4" />
-            </Link>
-            <ThemeSwitcher />
-            <SectionLink
-              section={SECTION_IDS.CONTACT}
-              style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
-              className="group hidden items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold whitespace-nowrap transition-all hover:brightness-110 md:inline-flex"
-            >
-              <span>{NAV_STRINGS.LETS_TALK}</span>
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </SectionLink>
-            <button
-              ref={menuKeyRef}
-              type="button"
-              onClick={() => setOpen(true)}
-              aria-label={NAV_STRINGS.MENU_LABEL}
-              aria-expanded={open}
-              aria-haspopup="dialog"
-              className="group inline-flex h-11 items-center gap-2.5 rounded-full border px-4 text-xs font-bold uppercase tracking-[0.18em] transition-colors hover:border-[var(--brand-accent)] md:hidden"
-              style={{ backgroundColor: "var(--card-bg)", borderColor: "var(--card-border)", color: "var(--foreground)" }}
-            >
-              <span className="flex h-3.5 w-4 flex-col justify-between" aria-hidden>
-                <span className="block h-[1.5px] w-full rounded-full transition-transform duration-300 group-hover:translate-x-0.5" style={{ backgroundColor: "var(--foreground)" }} />
-                <span className="block h-[1.5px] w-3/4 rounded-full transition-all duration-300 group-hover:w-full" style={{ backgroundColor: "var(--accent-ink)" }} />
-                <span className="block h-[1.5px] w-full rounded-full transition-transform duration-300 group-hover:-translate-x-0.5" style={{ backgroundColor: "var(--foreground)" }} />
-              </span>
-              {NAV_STRINGS.MENU_KEY}
-            </button>
-          </motion.div>
-        </nav>
-        <motion.span
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-[2px] origin-left"
-          style={{ background: "var(--brand-gradient)", scaleX: progress }}
-        />
+                <button
+                  ref={menuKeyRef}
+                  type="button"
+                  onClick={() => setOpen(true)}
+                  aria-label={NAV_STRINGS.MENU_LABEL}
+                  aria-expanded={open}
+                  aria-haspopup="dialog"
+                  className="nav-menu group md:hidden"
+                >
+                  <span className="flex h-3.5 w-4 flex-col justify-between" aria-hidden>
+                    <span className="block h-[1.5px] w-full rounded-full transition-transform duration-300 group-hover:translate-x-0.5" style={{ backgroundColor: "var(--foreground)" }} />
+                    <span className="block h-[1.5px] w-3/4 rounded-full transition-all duration-300 group-hover:w-full" style={{ backgroundColor: "var(--accent-ink)" }} />
+                    <span className="block h-[1.5px] w-full rounded-full transition-transform duration-300 group-hover:-translate-x-0.5" style={{ backgroundColor: "var(--foreground)" }} />
+                  </span>
+                  {NAV_STRINGS.MENU_KEY}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </motion.header>
 
       <AnimatePresence>
@@ -268,7 +223,7 @@ export function Navbar() {
                     Graphitage · Film &amp; CGI Studio
                   </p>
                   <p className="mt-4 max-w-xs font-hand text-2xl leading-snug" style={{ color: "var(--foreground)" }}>
-                    {NAV_STRINGS.MENU_NOTE === "press any key" ? "Durgapur, India. Building launch films for hardware and consumer brands." : NAV_STRINGS.MENU_NOTE}
+                    {NAV_STRINGS.MENU_NOTE}
                   </p>
                 </div>
                 <div className="flex flex-col gap-2.5">
@@ -288,7 +243,7 @@ export function Navbar() {
                     section={SECTION_IDS.CONTACT}
                     onClick={() => closeMenu(false)}
                     className="flex h-12 items-center justify-between rounded-full px-5 text-xs font-bold uppercase tracking-[0.14em]"
-                    style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                    style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
                   >
                     <span>{NAV_STRINGS.LETS_TALK}</span>
                     <ArrowRight className="h-4 w-4" />
@@ -350,7 +305,7 @@ export function Navbar() {
                     section={SECTION_IDS.CONTACT}
                     onClick={() => closeMenu(false)}
                     className="flex h-12 items-center justify-between rounded-full px-5 text-sm font-bold uppercase tracking-[0.14em]"
-                    style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                    style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
                   >
                     <span>{NAV_STRINGS.LETS_TALK}</span>
                     <CornerDownLeft className="h-4 w-4" />

@@ -177,7 +177,7 @@ const FilmCard = memo(function FilmCard({ entry, index, playingIndex, onPlayingC
       {hasVideo && (
         <>
           <span aria-hidden className="absolute inset-x-0 bottom-0 h-1 bg-white/15" />
-          <span ref={progressRef} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left" style={{ backgroundColor: "var(--brand-accent)", transform: "scaleX(0)" }} />
+          <span ref={progressRef} aria-hidden className="absolute inset-x-0 bottom-0 h-1 origin-left" style={{ background: "var(--brand-fill)", transform: "scaleX(0)" }} />
         </>
       )}
     </article>

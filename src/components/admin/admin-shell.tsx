@@ -116,7 +116,7 @@ function UserBlock({ onNavigate }: { onNavigate?: () => void }) {
 function Brand() {
   return (
     <Link href={ADMIN_ROUTES.ROOT} className="flex items-center gap-2.5">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg font-display text-sm font-black" style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}>
+      <span className="flex h-8 w-8 items-center justify-center rounded-lg font-display text-sm font-black" style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}>
         G
       </span>
       <span className="leading-tight">
@@ -147,7 +147,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
       <a
         href={`#${UI_MESSAGES.MAIN_CONTENT_ID}`}
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[210] focus:rounded-full focus:px-4 focus:py-2 focus:text-xs focus:font-black focus:uppercase focus:tracking-wider focus:shadow-lg"
-        style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+        style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
       >
         {UI_MESSAGES.SKIP_TO_CONTENT}
       </a>

@@ -54,7 +54,7 @@ export function ServiceDeliverables({ pillar }: { pillar: ServicePillar }) {
             </div>
             <FunnelCta
               className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full px-6 py-3.5 text-xs font-black uppercase tracking-wider transition-all hover:brightness-110"
-              style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+              style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
               trailing={<ArrowRight className="h-4 w-4" />}
             />
           </div>
@@ -88,7 +88,7 @@ export function ServiceNavigator({ current }: { current: ServicePillar }) {
               </h2>
               <span
                 className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full transition-transform duration-500 group-hover:translate-x-1"
-                style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+                style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
               >
                 <ArrowRight className="h-5 w-5" />
               </span>

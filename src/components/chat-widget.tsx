@@ -44,7 +44,7 @@ function Bubble({ message }: { message: ChatMessage }) {
     >
       <p
         className={`max-w-[85%] whitespace-pre-wrap px-4 py-2.5 text-[14px] leading-relaxed ${fromBot ? "rounded-2xl rounded-bl-md" : "rounded-2xl rounded-br-md font-medium"}`}
-        style={fromBot ? { backgroundColor: "var(--card-bg)", color: "var(--foreground)" } : { backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+        style={fromBot ? { backgroundColor: "var(--card-bg)", color: "var(--foreground)" } : { background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
       >
         {message.text}
       </p>

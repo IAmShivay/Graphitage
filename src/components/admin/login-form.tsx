@@ -53,7 +53,7 @@ export function LoginForm() {
       <div aria-hidden className="grain pointer-events-none fixed inset-0" />
       <div className="relative w-full max-w-sm">
         <div className="mb-8 flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg font-display text-sm font-black" style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}>
+          <span className="flex h-9 w-9 items-center justify-center rounded-lg font-display text-sm font-black" style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}>
             G
           </span>
           <span className="font-display text-base font-extrabold tracking-widest">{NAV_STRINGS.BRAND_NAME}</span>

@@ -22,7 +22,7 @@ function NdaToggle({ checked, onChange }: { checked: boolean; onChange: (checked
       <span
         aria-hidden
         className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors peer-focus-visible:ring-2"
-        style={checked ? { backgroundColor: "var(--brand-accent)", borderColor: "var(--brand-accent)", color: "var(--brand-contrast)" } : { borderColor: "var(--text-muted)" }}
+        style={checked ? { background: "var(--brand-fill)", borderColor: "var(--brand-accent)", color: "var(--brand-contrast)" } : { borderColor: "var(--text-muted)" }}
       >
         {checked && <Check className="h-3.5 w-3.5" strokeWidth={3} />}
       </span>
@@ -63,7 +63,7 @@ function SlotsUnavailable({ onRetry }: { onRetry: () => void }) {
           type="button"
           onClick={onRetry}
           className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-black uppercase tracking-wider"
-          style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+          style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
         >
           <RotateCw aria-hidden className="h-3.5 w-3.5" />
           <span>{BOOKING_STRINGS.SLOTS_RETRY}</span>
@@ -129,7 +129,7 @@ function CopyMeetLink({ link }: { link: string }) {
         void navigator.clipboard?.writeText(link).then(() => setCopied(true));
       }}
       className="inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-xs font-black uppercase tracking-wider"
-      style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+      style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
     >
       {copied ? <Check aria-hidden className="h-3.5 w-3.5" strokeWidth={3} /> : <Copy aria-hidden className="h-3.5 w-3.5" />}
       <span>{copied ? BOOKING_STRINGS.DONE_COPIED : BOOKING_STRINGS.DONE_COPY_LINK}</span>
@@ -152,7 +152,7 @@ function BookedState({ details, ndaRequested }: { details: BookedDetails; ndaReq
       className="no-scrollbar flex h-full flex-col overflow-y-auto px-6 py-5 text-center"
     >
       <div className="m-auto flex w-full flex-col items-center gap-3.5">
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full" style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}>
         <Check className="h-6 w-6" strokeWidth={3} />
       </span>
       <p className="font-display text-2xl font-black uppercase tracking-[-0.02em] sm:text-3xl">

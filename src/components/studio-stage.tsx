@@ -121,7 +121,7 @@ export function StudioStage() {
       >
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="h-2 w-2 rounded-full" style={{ backgroundColor: "var(--brand-accent)" }} />
+            <span className="h-2 w-2 rounded-full" style={{ background: "var(--brand-fill)" }} />
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--text-muted)" }}>
               {HERO_STRINGS.STAGE_LABEL}
             </span>

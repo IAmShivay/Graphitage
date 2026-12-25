@@ -53,7 +53,7 @@ export function PageRuler() {
         <div className="absolute inset-y-0 right-0 w-px" style={{ backgroundColor: "var(--card-border)" }} />
 
         <div ref={thumbRef} className="sd-ruler absolute inset-0">
-          <span className="absolute right-0 top-0 h-[2px] w-5 -translate-y-1/2" style={{ backgroundColor: "var(--brand-accent)" }} />
+          <span className="absolute right-0 top-0 h-[2px] w-5 -translate-y-1/2" style={{ background: "var(--brand-fill)" }} />
         </div>
       </div>
 

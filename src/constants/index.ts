@@ -102,26 +102,37 @@ export const FOUNDER_STRINGS = {
 
 export const NAV_STRINGS = {
   BRAND_NAME: 'GRAPHITAGE',
+  PRIMARY_LABEL: 'Primary',
   LETS_TALK: "Let's talk",
   MENU_KEY: 'Menu',
-  ESC_KEY: 'Esc',
-  MENU_NOTE: 'press any key',
+  ESC_KEY: 'Close',
+  MENU_NOTE: 'Durgapur, India. Building launch films for hardware and consumer brands.',
+  STUDIO_META: 'Film & CGI Studio',
+  STUDIO_STAMP: 'Durgapur · Est. 2018',
+  STATUS_AVAILABLE: 'Available for launches',
+  STATUS_SHORT: 'Available',
   MENU_LABEL: 'Open navigation menu',
   CLOSE_LABEL: 'Close navigation menu',
   TRACK_PROJECT: 'Track project',
+  TRACK_SHORT: 'Track',
+  BACK_HOME_LABEL: 'Graphitage home',
 
   NAV_LINKS: [
-    { label: 'Work', section: 'work' },
     { label: 'Services', section: 'services' },
-    { label: 'About', section: 'about' },
-    { label: 'Culture', section: 'culture' },
-    { label: 'Contact', section: 'contact' },
+    { label: 'Work', section: 'work' },
+    { label: 'Why us', section: 'why-us' },
+    { label: 'Process', section: 'process' },
+    { label: 'Studio', section: 'about' },
   ],
 } as const;
 
 export const THEME_STRINGS = {
   MENU_LABEL: 'Theme',
   MODE_LABEL: 'Mode',
+  FINISH_LABEL: 'Accent fill',
+  FINISH_HINT: 'gradient uses both accent colours',
+  FINISH_GRADIENT: 'Gradient',
+  FINISH_SOLID: 'Solid',
   PALETTE_LABEL: 'Palette',
   PALETTE_HINT: 'each palette ships dark + light',
   SOUND_LABEL: 'Interface sounds',
@@ -131,6 +142,41 @@ export const THEME_STRINGS = {
   MODE_LIGHT: 'Light',
   SWITCH_TO_DARK: 'Switch to dark mode',
   SWITCH_TO_LIGHT: 'Switch to light mode',
+  CUSTOM_LABEL: 'Custom colors',
+  CUSTOM_STUDIO_LABEL: 'Custom studio',
+  CUSTOM_EDITING_DARK: 'Dark palette',
+  CUSTOM_EDITING_LIGHT: 'Light palette',
+  CUSTOM_RESET: 'Reset',
+  CUSTOM_LOAD_PRESET: 'Start from preset',
+  CUSTOM_LOAD_PLACEHOLDER: 'Choose palette',
+  CUSTOM_FIELD_BACKGROUND: 'Background',
+  CUSTOM_FIELD_FOREGROUND: 'Body text',
+  CUSTOM_FIELD_MUTED: 'Muted text',
+  CUSTOM_FIELD_ACCENT: 'Primary color',
+  CUSTOM_FIELD_ACCENT_2: 'Gradient end',
+  CUSTOM_FIELD_INK: 'Highlight text',
+  CUSTOM_FIELD_SIGNAL: 'Signal',
+  CUSTOM_ANGLE_LABEL: 'Gradient angle',
+  CUSTOM_HEX_SUFFIX: 'hex',
+  CUSTOM_PREVIEW_LABEL: 'Live preview',
+  CUSTOM_PREVIEW_EYEBROW: 'Featured palette',
+  CUSTOM_PREVIEW_HEADING: 'We make your brand sharp.',
+  CUSTOM_PREVIEW_BODY: 'Muted supporting copy for descriptions and specs.',
+  CUSTOM_PREVIEW_BUTTON: 'Start a project',
+  CUSTOM_PREVIEW_SIGNAL: 'Live',
+  CUSTOM_CONTRAST_LABEL: 'WCAG contrast check',
+  CUSTOM_PAIR_TEXT: 'Text / BG',
+  CUSTOM_PAIR_MUTED: 'Muted / BG',
+  CUSTOM_PAIR_INK: 'Highlight / BG',
+  CUSTOM_PAIR_BUTTON: 'Button / Primary',
+  CUSTOM_PAIR_SIGNAL: 'Signal / BG',
+  CUSTOM_PAIR_ACCENT: 'Primary / BG',
+  CUSTOM_GRADE_AAA: 'AAA',
+  CUSTOM_GRADE_AA: 'AA',
+  CUSTOM_GRADE_LOW: 'Low',
+  CUSTOM_COPY_CSS: 'Copy CSS',
+  CUSTOM_COPIED_CSS: 'Copied CSS',
+  CUSTOM_COPY_FAILED: 'Copy failed',
 } as const;
 
 export const HERO_MEDIA = {
@@ -189,6 +235,7 @@ export const RULER_STRINGS = {
 export const SECTION_IDS = {
   WORK: 'work',
   SERVICES: 'services',
+  PROCESS: 'process',
   ABOUT: 'about',
   CULTURE: 'culture',
   CONTACT: 'contact',
@@ -199,33 +246,167 @@ export const SECTION_IDS = {
 
 export const PALETTE = {
   ATTRIBUTE: 'data-palette',
-  DEFAULT: 'aqua',
+  DEFAULT: 'espresso',
 } as const;
 
+export const THEME_STORAGE_KEYS = {
+  MODE: 'graphitage_theme_mode',
+  PALETTE: 'graphitage_palette',
+  CUSTOM: 'graphitage_custom_theme',
+  FINISH: 'graphitage_accent_finish',
+  LEGACY_ACCENT: 'graphitage_accent_color',
+} as const;
+
+export const THEME_FINISHES = {
+  GRADIENT: 'gradient',
+  SOLID: 'solid',
+  ATTRIBUTE: 'data-finish',
+} as const;
+
+export type ThemeFinish = (typeof THEME_FINISHES)[keyof typeof THEME_FINISHES];
+
+export const THEME_MODES = {
+  DARK: 'dark',
+  LIGHT: 'light',
+} as const;
+
+export const THEME_PALETTE_CUSTOM_ID = 'custom' as const;
+
+export const THEME_CONTRAST_COLORS = {
+  DARK_TEXT: '#0B0B0B',
+  LIGHT_TEXT: '#FFFFFF',
+  DARK_FALLBACK_TEXT: '#0B0B0B',
+  DARK_LOGO_FILTER: 'brightness(0) invert(0.93)',
+  LIGHT_LOGO_FILTER: 'brightness(0) opacity(0.85)',
+  DEFAULT_ANGLE: 115,
+  LIGHT_BG_LUMINANCE_THRESHOLD: 0.45,
+  AA_RATIO: 4.5,
+  AAA_RATIO: 7,
+  DEFAULT_MODE_CLASS_DARK: 'dark',
+  DEFAULT_MODE_CLASS_LIGHT: 'light',
+  DATA_THEME_ATTRIBUTE: 'data-theme',
+  COLOR_SCHEME_DARK: 'dark',
+  COLOR_SCHEME_LIGHT: 'light',
+} as const;
+
+export const THEME_CUSTOM_CSS_VARS = [
+  'color-scheme',
+  '--background',
+  '--foreground',
+  '--text-muted',
+  '--card-bg',
+  '--card-border',
+  '--nav-bg',
+  '--nav-pill-bg',
+  '--nav-pill-border',
+  '--brand-accent',
+  '--brand-accent-2',
+  '--brand-contrast',
+  '--brand-accent-glow',
+  '--brand-accent-2-glow',
+  '--brand-accent-rgb',
+  '--brand-accent-2-rgb',
+  '--signal-rgb',
+  '--accent-ink',
+  '--signal',
+  '--ambient-mesh',
+  '--logo-filter',
+  '--wireframe-stroke',
+  '--brand-gradient',
+  '--brand-fill',
+] as const;
+
 export const THEME_PALETTES = [
-  { id: 'aqua', label: 'Aqua Splash', swatches: { dark: ['#081416', '#4FD1D9', '#EAF5F3'], light: ['#F2F1EA', '#0E7C86', '#0D1B1D'] } },
-  { id: 'cobalt', label: 'Luminous Blue', swatches: { dark: ['#0C1122', '#7FA6FF', '#EEF2FF'], light: ['#F1F3FA', '#2449D8', '#0D1330'] } },
-  { id: 'forest', label: 'Deep Green', swatches: { dark: ['#0B1410', '#5FC79A', '#EAF4EE'], light: ['#F0F0E8', '#1E6B4E', '#0E1A15'] } },
-  { id: 'ember', label: 'Energy Orange', swatches: { dark: ['#16100C', '#FF8547', '#FAF0E8'], light: ['#F7F1EA', '#C24A12', '#1F1510'] } },
-  { id: 'clay', label: 'Clay & Pop', swatches: { dark: ['#151210', '#F08CA8', '#F6EEE8'], light: ['#F4EFE9', '#A8452A', '#1F1815'] } },
-  { id: 'violet', label: 'Violet Pop', swatches: { dark: ['#120C1C', '#B58CFF', '#F3EEFB'], light: ['#F5F0F8', '#5B2BB8', '#1A1225'] } },
-  { id: 'acid', label: 'Acid Lime', swatches: { dark: ['#0E120A', '#C8F36B', '#F1F5E8'], light: ['#F4F5EC', '#4F7A0A', '#161B0E'] } },
-  { id: 'crimson', label: 'Crimson Ink', swatches: { dark: ['#140D0E', '#FF7A7A', '#F8EDEC'], light: ['#F8F0EE', '#B3261E', '#211312'] } },
+  { id: 'espresso', label: 'Ink & Brass', swatches: { dark: ['#C8A15E', '#8A6A3A', '#D9B878'], light: ['#7A5A24', '#4A3A22', '#6B4E1E'] } },
+  { id: 'plum', label: 'Oxblood & Cream', swatches: { dark: ['#C4787A', '#8E3F4A', '#DBA0A2'], light: ['#7E2B38', '#521C26', '#6E2230'] } },
+  { id: 'petrol', label: 'Deep Sea & Sand', swatches: { dark: ['#62A9A0', '#2F6B66', '#8CC7C0'], light: ['#1E5C56', '#123E3A', '#1A534E'] } },
+  { id: 'matcha', label: 'Olive & Parchment', swatches: { dark: ['#A6B068', '#6A733F', '#C0C98A'], light: ['#55611F', '#363F12', '#4A5519'] } },
+  { id: 'midnight', label: 'Ink & Cobalt', swatches: { dark: ['#7492D6', '#3F5A9E', '#9CB4EC'], light: ['#2B4A9E', '#1B2F68', '#26418C'] } },
+  { id: 'oxide', label: 'Clay & Linen', swatches: { dark: ['#CE8B60', '#95512F', '#E0A47E'], light: ['#9A4A22', '#6C2F14', '#8A3F1B'] } },
+  { id: 'graphite', label: 'Graphite & Chalk', swatches: { dark: ['#D3CCBD', '#8E887B', '#E4DED2'], light: ['#1F1E1C', '#4A4741', '#2B2A27'] } },
+  { id: 'abyss', label: 'Violet & Smoke', swatches: { dark: ['#9C86D8', '#63509E', '#B9A8E8'], light: ['#533B9E', '#34246B', '#46308A'] } },
 ] as const;
 
 export type ThemePaletteId = (typeof THEME_PALETTES)[number]['id'];
 
+export interface CustomThemeTokens {
+  background: string;
+  foreground: string;
+  muted: string;
+  accent: string;
+  accent2: string;
+  ink: string;
+  signal: string;
+  angle: number;
+}
+
+export interface CustomThemePair {
+  dark: CustomThemeTokens;
+  light: CustomThemeTokens;
+}
+
+export const THEME_PRESET_TOKENS: Record<ThemePaletteId, CustomThemePair> = {
+  espresso: {
+    dark: { background: '#121110', foreground: '#F1EDE4', muted: '#A8A195', accent: '#C8A15E', accent2: '#8A6A3A', ink: '#D9B878', signal: '#8FA37F', angle: 115 },
+    light: { background: '#F2EFE7', foreground: '#1B1917', muted: '#5F5A51', accent: '#7A5A24', accent2: '#4A3A22', ink: '#6B4E1E', signal: '#4F6B4C', angle: 115 },
+  },
+  plum: {
+    dark: { background: '#151011', foreground: '#F2EAEA', muted: '#AF9FA0', accent: '#C4787A', accent2: '#8E3F4A', ink: '#DBA0A2', signal: '#B89A6A', angle: 115 },
+    light: { background: '#F4EEEC', foreground: '#1E1415', muted: '#655656', accent: '#7E2B38', accent2: '#521C26', ink: '#6E2230', signal: '#7A5A22', angle: 115 },
+  },
+  petrol: {
+    dark: { background: '#0C1313', foreground: '#E8EFEC', muted: '#98ADA8', accent: '#62A9A0', accent2: '#2F6B66', ink: '#8CC7C0', signal: '#C2A468', angle: 115 },
+    light: { background: '#EDF1EF', foreground: '#0F1F1D', muted: '#4C615D', accent: '#1E5C56', accent2: '#123E3A', ink: '#1A534E', signal: '#7E6224', angle: 115 },
+  },
+  matcha: {
+    dark: { background: '#11130D', foreground: '#EEF0E3', muted: '#A3A892', accent: '#A6B068', accent2: '#6A733F', ink: '#C0C98A', signal: '#C5975A', angle: 115 },
+    light: { background: '#F1F0E3', foreground: '#191C11', muted: '#5B604E', accent: '#55611F', accent2: '#363F12', ink: '#4A5519', signal: '#8E5220', angle: 115 },
+  },
+  midnight: {
+    dark: { background: '#0E1015', foreground: '#EBEDF2', muted: '#9BA2B1', accent: '#7492D6', accent2: '#3F5A9E', ink: '#9CB4EC', signal: '#C4A063', angle: 115 },
+    light: { background: '#EFF0F3', foreground: '#121620', muted: '#525A6C', accent: '#2B4A9E', accent2: '#1B2F68', ink: '#26418C', signal: '#836527', angle: 115 },
+  },
+  oxide: {
+    dark: { background: '#16120E', foreground: '#F2EBE1', muted: '#B0A391', accent: '#CE8B60', accent2: '#95512F', ink: '#E0A47E', signal: '#9AA37A', angle: 115 },
+    light: { background: '#F4EEE5', foreground: '#201811', muted: '#685A4D', accent: '#9A4A22', accent2: '#6C2F14', ink: '#8A3F1B', signal: '#566236', angle: 115 },
+  },
+  graphite: {
+    dark: { background: '#111211', foreground: '#F0EEE8', muted: '#A5A29A', accent: '#D3CCBD', accent2: '#8E887B', ink: '#E4DED2', signal: '#C4735A', angle: 115 },
+    light: { background: '#F1F0EC', foreground: '#171716', muted: '#5B5955', accent: '#1F1E1C', accent2: '#4A4741', ink: '#2B2A27', signal: '#96432C', angle: 115 },
+  },
+  abyss: {
+    dark: { background: '#111017', foreground: '#EEEBF4', muted: '#A49EB5', accent: '#9C86D8', accent2: '#63509E', ink: '#B9A8E8', signal: '#C4A063', angle: 115 },
+    light: { background: '#F0EEF5', foreground: '#181423', muted: '#5A546D', accent: '#533B9E', accent2: '#34246B', ink: '#46308A', signal: '#836527', angle: 115 },
+  },
+};
+
+export const THEME_CUSTOM_DEFAULTS: CustomThemePair = THEME_PRESET_TOKENS.espresso;
+
+export const THEME_CUSTOM_FIELDS = [
+  { key: 'background', label: THEME_STRINGS.CUSTOM_FIELD_BACKGROUND },
+  { key: 'foreground', label: THEME_STRINGS.CUSTOM_FIELD_FOREGROUND },
+  { key: 'muted', label: THEME_STRINGS.CUSTOM_FIELD_MUTED },
+  { key: 'accent', label: THEME_STRINGS.CUSTOM_FIELD_ACCENT },
+  { key: 'accent2', label: THEME_STRINGS.CUSTOM_FIELD_ACCENT_2 },
+  { key: 'ink', label: THEME_STRINGS.CUSTOM_FIELD_INK },
+  { key: 'signal', label: THEME_STRINGS.CUSTOM_FIELD_SIGNAL },
+] as const;
+
+export const THEME_ERRORS = {
+  OUTSIDE_PROVIDER: 'useTheme must be used within a ThemeProvider',
+} as const;
+
 export const SHARE_IMAGE_COLORS = {
-  GROUND: '#161514',
-  INK: '#f0eee9',
-  MUTED: '#b3ada2',
-  ACCENT: '#d9a0ae',
-  ACCENT_2: '#f0eee9',
-  ACCENT_INK: '#e3b3bf',
-  ACCENT_EDGE: '#5b2333',
-  CONTRAST: '#1a1a1a',
+  GROUND: '#131211',
+  INK: '#f1ede4',
+  MUTED: '#a8a195',
+  ACCENT: '#c8a15e',
+  ACCENT_2: '#8a6a3a',
+  ACCENT_INK: '#d9b878',
+  ACCENT_EDGE: '#8a6a3a',
+  CONTRAST: '#1a1408',
   KEY: '#232221',
-  KEY_EDGE: '#5b2333',
+  KEY_EDGE: '#8a6a3a',
 } as const;
 
 export const STORAGE_KEYS = {
@@ -485,10 +666,10 @@ export const SEO_STRINGS = {
   KEYWORDS: ['3D product animation', 'CGI studio India', 'product visualization', 'commercial video production', 'brand identity design', 'website development', 'creative agency Durgapur', 'West Bengal'],
   NOT_FOUND_TITLE: 'Page not found',
   NOT_FOUND_DESCRIPTION: 'This page does not exist or has moved. Head back to Graphitage to see our 3D, video, branding and web work.',
-  THEME_COLOR_DARK: '#161514',
-  THEME_COLOR_LIGHT: '#f0eee9',
+  THEME_COLOR_DARK: '#140F0A',
+  THEME_COLOR_LIGHT: '#F7F1E3',
   MANIFEST_SHORT_NAME: 'Graphitage',
-  LOGO_PATH: '/brands/logo.png',
+  LOGO_PATH: '/brands/graphitage-logo.png',
   FAVICON_PATH: '/favicon.ico',
   SITEMAP_PATH: '/sitemap.xml',
   SCHEMA_CONTEXT: 'https://schema.org',
@@ -704,6 +885,16 @@ export const CONTACT_STRINGS = {
   TITLE_LINE_1: 'Your brand,',
   TITLE_LINE_2: 'redesigned',
   TITLE_LINE_3: 'for growth.',
+  EYEBROW: 'Launch desk',
+  REPLY_NOTE: 'Replies within one business day',
+  SUBLINE: 'Tell us what you are launching. You get a scoped plan, a timeline and a fixed number back — not a sales call.',
+  NEXT_TITLE: 'What happens next',
+  NEXT_STEPS: [
+    { title: 'Send the brief', text: 'Product, launch window, deliverables. A paragraph is enough.' },
+    { title: 'Get a plan', text: 'Scope, timeline and a fixed quote within one business day.' },
+    { title: 'Start production', text: 'Kickoff, pre-production and a shared review link.' },
+  ],
+  TICKER: ['3D & CGI', 'Launch films', 'Brand systems', 'Web experiences', 'Creator distribution', 'Since 2018'],
   EMAIL:'contact@graphitage.com',
   EMAIL_LABEL: 'Email',
   ADDRESS_LABEL: 'Studio',

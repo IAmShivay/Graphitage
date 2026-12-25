@@ -120,7 +120,7 @@ function MonthGrid({
               className="relative mx-auto flex aspect-square w-full max-w-[2.75rem] items-center justify-center rounded-full text-sm tabular-nums transition-colors duration-150 enabled:font-bold disabled:cursor-default"
               style={
                 active
-                  ? { backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }
+                  ? { background: "var(--brand-fill)", color: "var(--brand-contrast)" }
                   : open
                     ? { backgroundColor: "rgba(var(--brand-accent-rgb), 0.12)", color: "var(--accent-ink)" }
                     : { color: "var(--text-muted)", opacity: 0.45 }
@@ -144,7 +144,7 @@ function TimeList({ slots, hour12, onPick }: { slots: BookingSlot[]; hour12: boo
           key={slot.start}
           type="button"
           onClick={() => onPick(slot)}
-          className="rounded-xl border py-2 text-sm font-semibold tabular-nums transition-colors duration-150 hover:border-[var(--brand-accent)] hover:bg-[var(--brand-accent)] hover:text-[var(--brand-contrast)] active:scale-[0.97]"
+          className="rounded-xl border py-2 text-sm font-semibold tabular-nums transition-colors duration-150 hover:border-[var(--brand-accent)] hover:bg-[image:var(--brand-fill)] hover:text-[var(--brand-contrast)] active:scale-[0.97]"
           style={{ borderColor: "var(--card-border)" }}
         >
           {new Date(slot.start).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", hour12 })}
@@ -214,7 +214,7 @@ export function SlotPicker({ slots, onPick }: { slots: BookingSlot[]; onPick: (s
           <a
             href={`mailto:${CONTACT_STRINGS.EMAIL}`}
             className="inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-black uppercase tracking-wider"
-            style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+            style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
           >
             <Mail aria-hidden className="h-4 w-4" />
             <span>{BOOKING_STRINGS.NO_SLOTS_ACTION}</span>

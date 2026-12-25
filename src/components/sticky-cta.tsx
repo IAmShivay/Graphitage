@@ -28,7 +28,7 @@ export function StickyCta() {
         >
           <FunnelCta
             className="flex-1 inline-flex items-center justify-center gap-2 rounded-full px-4 py-3 text-[11px] font-black uppercase tracking-wider whitespace-nowrap active:scale-[0.97] transition-transform"
-            style={{ backgroundColor: "var(--brand-accent)", color: "var(--brand-contrast)" }}
+            style={{ background: "var(--brand-fill)", color: "var(--brand-contrast)" }}
           />
           <button
             type="button"
